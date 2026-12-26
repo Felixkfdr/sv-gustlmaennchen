@@ -4,825 +4,521 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#2F5438">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<title>SV Gustlmännchen</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;600&display=swap">
-<title>SV Gustlmännchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
   *, *::before, *::after { box-sizing: border-box; }
-  * { margin: 0; padding: 0; }
 
-  /* ---------------------------------------------------------------
-     Vereinsheim: warmes Papier, Vereinsgrün und das Gold aus dem Wappen.
-     Alle Farben stehen als Token hier oben; die beiden Blöcke darunter
-     halten denselben Satz für dunkle Umgebung.
-     --------------------------------------------------------------- */
+  /* ---------- Farben: wenige, dafür klar ----------
+     Neutral trägt die Seite, drei Akzente setzen Zeichen:
+     Grün für den Verein, Blau für den Kasten, Bernstein für die Halbe.  */
   :root {
-    --ground:   #EFE7D6;        /* Papier, auf dem die Zettel liegen */
-    --paper:    #FBF6EC;        /* der Zettel selbst */
-    --sunk:     #FFFDF7;        /* Eingabefelder */
-    --ink:      #241F17;
-    --muted:    #6E6453;
-    --line:     #DDD1B8;
-    --chip:     #EDE3CE;
-    --dots:     #CBBB9B;
-    --beer:     #E8B64C;
-    --beer-dim: #6B5120;
+    --bg:        #ffffff;
+    --bg-soft:   #f6f7f9;
+    --card:      #ffffff;
+    --ink:       #14171c;
+    --mute:      #697280;
+    --line:      #e3e7ec;
+    --line-soft: #eef1f4;
 
-    --pitch:    #2F5438;        /* Vereinsgrün, Knöpfe und Marken */
-    --pitch-2:  #3A6242;        /* Grün des Wappens */
-    --on-pitch: #FBF6EC;
+    --green:      #1c7a46;
+    --green-soft: #e7f3ec;
+    --green-ink:  #126036;
 
-    --band:     #2F5438;        /* Kopfband */
-    --on-band:  #FBF6EC;
+    --blue:       #2a5bd7;
+    --blue-soft:  #e9eefc;
+    --blue-ink:   #1f49ad;
 
-    --gold:     #CAA56D;        /* Zierfarbe des Wappens */
-    --gold-ink: #7A5A24;        /* Gold, das lesbar sein muss */
+    --beer:       #d79a1f;
+    --beer-soft:  #fcf3de;
+    --beer-ink:   #8a6005;
+    --foam:       #fdf8ec;
 
-    --amber:    #A8700F;
-    --amber-bg: #F7EBD2;
-    --red:      #9C2B20;
+    --red:        #b23b2e;
+    --red-soft:   #fbecea;
 
-    --shadow:   0 1px 1px rgba(60, 46, 20, .05), 0 10px 22px -18px rgba(60, 46, 20, .5);
-
-    --display: "Oswald", "Arial Narrow", Impact, sans-serif;
-    --sans:    "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --radius: 14px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --ground:   #14110C;
-      --paper:    #1D1913;
-      --sunk:     #231E16;
-      --ink:      #EFE6D4;
-      --muted:    #9C9079;
-      --line:     #2F2819;
-      --chip:     #262018;
-      --dots:     #4A4132;
-      --beer:     #4A3714;
-      --beer-dim: #C4A979;
+      --bg:        #0f1114;
+      --bg-soft:   #15181d;
+      --card:      #15181d;
+      --ink:       #e9ecf1;
+      --mute:      #98a1ad;
+      --line:      #252a31;
+      --line-soft: #1d2228;
 
-      --pitch:    #7CC392;
-      --pitch-2:  #96D4A8;
-      --on-pitch: #10180F;
+      --green:      #4cc07c;
+      --green-soft: #13291d;
+      --green-ink:  #7ad7a0;
 
-      --band:     #19291E;
-      --on-band:  #EFE6D4;
+      --blue:       #7aa2ff;
+      --blue-soft:  #151d31;
+      --blue-ink:   #a8c2ff;
 
-      --gold:     #C9A86E;
-      --gold-ink: #DCBE8A;
+      --beer:       #e0a93a;
+      --beer-soft:  #241c0d;
+      --beer-ink:   #eac172;
+      --foam:       #f3ead6;
 
-      --amber:    #D9A74B;
-      --amber-bg: #2A2114;
-      --red:      #E4796F;
-
-      --shadow:   0 1px 1px rgba(0, 0, 0, .5), 0 10px 22px -18px rgba(0, 0, 0, .9);
+      --red:        #e08578;
+      --red-soft:   #2a1714;
     }
   }
 
   :root[data-theme="dark"] {
-    --ground:   #14110C;
-    --paper:    #1D1913;
-    --sunk:     #231E16;
-    --ink:      #EFE6D4;
-    --muted:    #9C9079;
-    --line:     #2F2819;
-    --chip:     #262018;
-    --dots:     #4A4132;
-    --beer:     #4A3714;
-    --beer-dim: #C4A979;
+    --bg:        #0f1114;
+    --bg-soft:   #15181d;
+    --card:      #15181d;
+    --ink:       #e9ecf1;
+    --mute:      #98a1ad;
+    --line:      #252a31;
+    --line-soft: #1d2228;
 
-    --pitch:    #7CC392;
-    --pitch-2:  #96D4A8;
-    --on-pitch: #10180F;
+    --green:      #4cc07c;
+    --green-soft: #13291d;
+    --green-ink:  #7ad7a0;
 
-    --band:     #19291E;
-    --on-band:  #EFE6D4;
+    --blue:       #7aa2ff;
+    --blue-soft:  #151d31;
+    --blue-ink:   #a8c2ff;
 
-    --gold:     #C9A86E;
-    --gold-ink: #DCBE8A;
+    --beer:       #e0a93a;
+    --beer-soft:  #241c0d;
+    --beer-ink:   #eac172;
+    --foam:       #f3ead6;
 
-    --amber:    #D9A74B;
-    --amber-bg: #2A2114;
-    --red:      #E4796F;
-
-    --shadow:   0 1px 1px rgba(0, 0, 0, .5), 0 10px 22px -18px rgba(0, 0, 0, .9);
+    --red:        #e08578;
+    --red-soft:   #2a1714;
   }
+
+  html { -webkit-text-size-adjust: 100%; }
 
   body {
-    background: var(--ground);
+    margin: 0;
+    background: var(--bg);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: var(--font);
     font-size: 16px;
-    line-height: 1.55;
-    -webkit-text-size-adjust: 100%;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* ---------- Kopf: Aushang am schwarzen Brett ---------- */
+  h1, h2, h3 { line-height: 1.25; letter-spacing: -0.015em; margin: 0; font-weight: 600; }
+  h1 { font-size: 1.25rem; }
+  h2 { font-size: 1.4rem; }
+  h3 { font-size: 1rem; }
+  p  { margin: 0 0 .75rem; }
+  p:last-child { margin-bottom: 0; }
+
+  b, strong { font-weight: 600; }
+
+  .mute { color: var(--mute); font-weight: 400; }
+  .sub  { color: var(--mute); margin-bottom: 1.25rem; }
+  .note { color: var(--mute); font-size: .85rem; }
+  .empty { color: var(--mute); font-size: .9rem; margin: 0; }
+  .fehler {
+    background: var(--red-soft); color: var(--red);
+    border-radius: 10px; padding: .55rem .75rem; font-size: .9rem; margin: 0 0 .75rem;
+  }
+
+  /* ---------- Kopf ---------- */
+
   .top {
-    background: var(--band);
-    color: var(--on-band);
-    background-image: repeating-linear-gradient(
-      90deg, rgba(255, 255, 255, .035) 0 44px, transparent 44px 88px);
-    border-bottom: 4px double var(--gold);
+    position: sticky; top: 0; z-index: 30;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
   }
   .top-inner {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 1.4rem;
+    max-width: 62rem; margin: 0 auto; padding: .7rem 1.25rem;
+    display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
   }
-  .brand { display: flex; align-items: center; gap: 1.1rem; }
-  .wappen { width: 6rem; height: auto; flex: none; }
+  .brand { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+  .wappen { width: 34px; height: 34px; display: block; flex: none; }
+  .brand h1 { white-space: nowrap; }
+  .brand .kicker {
+    font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--mute); font-weight: 500;
+  }
 
-  .crest {
-    font-size: .7rem;
-    font-weight: 600;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    opacity: .8;
-  }
-  h1 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(1.9rem, 6.5vw, 3.1rem);
-    line-height: 1;
-    letter-spacing: .015em;
-    text-transform: uppercase;
-    text-wrap: balance;
-    margin: .3rem 0 .35rem;
-  }
-  .claim { font-size: .95rem; opacity: .82; max-width: 34rem; }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
-    margin-top: 1.3rem;
-  }
+  nav { display: flex; gap: .1rem; flex-wrap: wrap; margin-left: auto; }
   nav a {
-    color: inherit;
-    text-decoration: none;
-    font-size: .8rem;
-    font-weight: 600;
-    letter-spacing: .04em;
-    padding: .34rem .75rem;
-    border: 1px solid rgba(202, 165, 109, .45);
-    border-radius: 2px;
-    background: rgba(255, 255, 255, .06);
+    color: var(--mute); text-decoration: none; font-size: .875rem; font-weight: 500;
+    padding: .3rem .55rem; border-radius: 8px;
   }
-  nav a:hover { background: rgba(202, 165, 109, .22); border-color: var(--gold); }
+  nav a:hover { color: var(--ink); background: var(--bg-soft); }
 
-  /* ---------- Zettel ---------- */
-  main {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: 1.5rem 1.25rem 4rem;
-    display: grid;
-    gap: 1.1rem;
+  /* Wo die Daten liegen */
+  .sync {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-size: .75rem; font-weight: 500; color: var(--mute);
+    border: 1px solid var(--line); border-radius: 999px; padding: .2rem .6rem;
+    white-space: nowrap;
   }
+  .sync .punkt { width: 7px; height: 7px; border-radius: 50%; background: var(--mute); flex: none; }
+  .sync.gut  { color: var(--green-ink); border-color: var(--green); }
+  .sync.gut .punkt  { background: var(--green); }
+  .sync.warn { color: var(--beer-ink); border-color: var(--beer); }
+  .sync.warn .punkt { background: var(--beer); }
+
+  /* ---------- Rumpf ---------- */
+
+  main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
 
   section {
-    position: relative;
-    background: var(--paper);
+    background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 5px;
-    box-shadow: var(--shadow);
-    padding: 1.35rem 1.25rem;
-    scroll-margin-top: 1rem;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    scroll-margin-top: 5rem;
   }
-  #verein { overflow: hidden; }   /* hält das Wasserzeichen im Zettel */
+  section > h2 { margin-bottom: .35rem; }
 
-  h2 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.3rem;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    line-height: 1.1;
-  }
-  h2::after {
-    content: "";
-    display: block;
-    width: 2.6rem;
-    height: 3px;
-    margin: .5rem 0 .55rem;
-    background: var(--gold);
-  }
-  .sub {
-    color: var(--muted);
-    font-size: .9rem;
-    margin-bottom: 1.1rem;
-    max-width: 42rem;
-  }
-  h3 {
-    font-family: var(--display);
-    font-size: .8rem;
-    font-weight: 500;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: .6rem;
-  }
+  /* ---------- Start ---------- */
 
-  /* ---------- Formulare & Knöpfe ---------- */
-  .form { display: flex; flex-wrap: wrap; gap: .55rem; align-items: flex-end; }
-  .field { display: grid; gap: .3rem; flex: 1 1 8rem; min-width: 0; }
-  .field label {
-    font-size: .72rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
+  .hero { background: var(--bg-soft); border-color: var(--line-soft); }
+  .hero h2 { font-size: 1.75rem; }
+  .hero > p { max-width: 42rem; color: var(--mute); }
 
-  input {
-    font: inherit;
-    font-size: .95rem;
-    color: var(--ink);
-    background: var(--sunk);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: .52rem .6rem;
-    width: 100%;
-    min-width: 0;
+  .zahlen { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0; }
+  .zahl {
+    flex: 1 1 8rem; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: .75rem .9rem;
   }
-  input:focus-visible, button:focus-visible, .day:focus-visible, nav a:focus-visible {
-    outline: 2px solid var(--gold-ink);
-    outline-offset: 1px;
+  .zahl b { display: block; font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; }
+  .zahl span { font-size: .8rem; color: var(--mute); }
+
+  .cta { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .cta a {
+    text-decoration: none; font-size: .9rem; font-weight: 500;
+    padding: .55rem 1rem; border-radius: 9px;
+    background: var(--green); color: var(--bg); border: 1px solid transparent;
+  }
+  .cta a.still { background: var(--card); color: var(--ink); border-color: var(--line); }
+
+  /* ---------- Formulare und Knöpfe ---------- */
+
+  .form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: .25rem; flex: 1 1 9rem; min-width: 0; }
+  .field label { font-size: .78rem; font-weight: 500; color: var(--mute); }
+
+  input, select, button { font: inherit; }
+
+  input[type="text"], input[type="number"], input[type="date"],
+  input[type="time"], input[type="password"], select {
+    width: 100%; padding: .5rem .65rem; font-size: .9rem;
+    color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 9px;
+  }
+  input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--blue); outline-offset: 2px;
   }
 
   button {
-    font-family: var(--display);
-    font-size: .88rem;
-    font-weight: 500;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-    color: var(--on-pitch);
-    background: var(--pitch);
-    border: 1px solid transparent;
-    border-radius: 3px;
-    padding: .58rem 1.05rem;
-    cursor: pointer;
-    white-space: nowrap;
+    cursor: pointer; font-size: .875rem; font-weight: 500;
+    padding: .5rem .9rem; border-radius: 9px;
+    background: var(--ink); color: var(--bg); border: 1px solid transparent;
   }
-  button:hover { background: var(--pitch-2); }
-
-  button.ghost {
-    font-family: var(--sans);
-    font-size: .88rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--ink);
-    background: transparent;
-    border-color: var(--line);
-    padding: .5rem .9rem;
-  }
-  button.ghost:hover { background: var(--chip); }
+  button:hover { opacity: .88; }
+  button.still { background: var(--card); color: var(--ink); border-color: var(--line); }
+  button.still:hover { background: var(--bg-soft); opacity: 1; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
 
   button.x {
-    font-family: var(--sans);
-    color: var(--muted);
-    background: transparent;
-    border: 0;
-    font-size: 1.15rem;
-    line-height: 1;
-    letter-spacing: 0;
-    padding: .2rem .35rem;
-    border-radius: 3px;
+    background: none; border: none; color: var(--mute);
+    padding: 0 .3rem; font-size: 1.1rem; line-height: 1; border-radius: 6px;
   }
-  button.x:hover { color: var(--red); background: var(--chip); }
+  button.x:hover { color: var(--red); opacity: 1; }
 
-  .note { font-size: .85rem; color: var(--muted); }
-  .fehler { font-size: .85rem; font-weight: 600; color: var(--red); margin-bottom: .6rem; }
-  .empty {
-    font-size: .9rem;
-    color: var(--muted);
-    padding: .9rem;
-    border: 1px dashed var(--line);
-    border-radius: 3px;
-    text-align: center;
-  }
+  /* ---------- Mannschaft ---------- */
 
-  /* ---------- Anmeldung / Kader ---------- */
-  .me {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .6rem;
-    background: var(--chip);
-    border-left: 3px solid var(--gold);
-    border-radius: 3px;
-    padding: .75rem .9rem;
-    margin-bottom: 1.1rem;
-  }
-  .me strong { font-family: var(--display); font-weight: 500; font-size: 1.05rem; letter-spacing: .02em; }
-
-  .squad { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .player {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    font-size: .9rem;
-    background: var(--chip);
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    padding: .26rem .3rem .26rem .65rem;
-  }
-  .player .num {
-    font-family: var(--display);
-    font-size: .76rem;
-    font-weight: 500;
-    color: var(--gold-ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .player.is-me { border-color: var(--pitch); box-shadow: inset 0 0 0 1px var(--pitch); }
-
-  /* ---------- Verein ---------- */
-  .about { max-width: 42rem; position: relative; z-index: 1; }
-  .about p + p { margin-top: .65rem; }
-
-  /* Wappen als blasses Wasserzeichen auf dem Vereinszettel */
-  #verein::after {
-    content: "";
-    position: absolute;
-    right: -2.5rem;
-    bottom: -3rem;
-    width: 17rem;
-    height: 17rem;
-    background: url("wappen.svg") no-repeat center / contain;
-    opacity: .06;
-    pointer-events: none;
-  }
-
-  .facts {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: .5rem 1.2rem;
-    margin-top: 1.2rem;
-    font-size: .92rem;
-    border-top: 1px solid var(--line);
-    padding-top: 1rem;
-  }
-  .facts dt {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: .78rem;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding-top: .12rem;
-  }
-  .facts dd { min-width: 0; }
-
-  /* ---------- Kalender ---------- */
-  .cal-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    margin-bottom: .7rem;
-  }
-  .cal-month {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: 1.05rem;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-  }
-  .cal-nav { display: flex; gap: .35rem; }
-  .cal-nav button { padding: .32rem .7rem; }
-
-  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; }
-  .dow {
-    text-align: center;
-    font-family: var(--display);
-    font-size: .72rem;
-    font-weight: 500;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding-bottom: .25rem;
-  }
-  .day {
-    font-family: var(--sans);
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--ink);
-    background: var(--sunk);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    height: 3.1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: .15rem;
-    cursor: pointer;
-    font-size: .88rem;
-    font-variant-numeric: tabular-nums;
-    padding: 0;
-  }
-  .day:hover { background: var(--chip); }
-  .day.blank { border-color: transparent; background: transparent; cursor: default; pointer-events: none; }
-  .day.today { font-weight: 600; border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
-  .day.past { color: var(--muted); opacity: .5; }
-  .day .dot {
-    min-width: 1.2rem;
-    height: 1.2rem;
-    padding: 0 .2rem;
-    border-radius: 2px;
-    background: var(--amber-bg);
-    color: var(--amber);
-    font-family: var(--display);
-    font-size: .68rem;
-    font-weight: 500;
-    display: grid;
-    place-items: center;
-  }
-  .day.go .dot { background: var(--pitch); color: var(--on-pitch); }
-
-  .cal-form { margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
-
-  /* ---------- Termine ---------- */
-  .events { display: grid; gap: .8rem; }
-  .event {
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--line);
-    border-radius: 3px;
-    padding: .9rem;
-    background: var(--sunk);
-  }
-  .event.go { border-left-color: var(--pitch); }
-  .event-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .55rem;
-    margin-bottom: .15rem;
-  }
-  .event-date {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: 1.1rem;
-    letter-spacing: .03em;
-  }
-  .event-meta { font-size: .88rem; color: var(--muted); }
-
-  .badge {
-    font-family: var(--display);
-    font-size: .72rem;
-    font-weight: 500;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    border-radius: 2px;
-    padding: .22rem .6rem;
-    background: var(--amber-bg);
-    color: var(--amber);
-    white-space: nowrap;
-  }
-  /* Steht fest: Stempel statt Pastille */
-  .badge.go {
-    background: transparent;
-    color: var(--pitch);
-    border: 2px double var(--pitch);
-    padding: .18rem .55rem;
-    transform: rotate(-2deg);
-  }
-
-  .bar {
-    height: 5px;
-    border-radius: 2px;
-    background: var(--chip);
-    overflow: hidden;
-    margin: .65rem 0 .55rem;
-  }
-  .bar i { display: block; height: 100%; background: var(--gold); }
-  .event.go .bar i { background: var(--pitch); }
-
-  .votes { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .votes button { font-size: .82rem; padding: .36rem .8rem; }
-  .vote-on[data-v="ja"]         { background: var(--pitch); border-color: transparent; color: var(--on-pitch); }
-  .vote-on[data-v="vielleicht"] { background: var(--amber); border-color: transparent; color: var(--on-pitch); }
-  .vote-on[data-v="nein"]       { background: var(--muted); border-color: transparent; color: var(--on-pitch); }
-  .votes button.vote-on:hover { filter: brightness(1.08); }
-
-  .tally { font-size: .85rem; color: var(--muted); margin-top: .55rem; }
-  .tally b { color: var(--ink); font-weight: 600; }
-
-  .threshold {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .5rem;
-    font-size: .88rem;
-    color: var(--muted);
-    background: var(--chip);
-    border-left: 3px solid var(--gold);
-    border-radius: 3px;
-    padding: .6rem .8rem;
-    margin-bottom: 1.1rem;
-  }
-  .threshold input {
-    width: 4rem;
-    text-align: center;
-    font-family: var(--display);
-    font-size: 1rem;
-  }
-
-  /* ---------- Strafkatalog als Preisliste ---------- */
-  .preisliste { list-style: none; display: grid; }
-  .pos {
-    display: flex;
-    align-items: flex-end;
-    gap: .2rem;
-    padding: .42rem 0;
-  }
-  .was { flex: 0 1 auto; line-height: 1.4; }
-  .fueller {
-    flex: 1 1 1.5rem;
-    min-width: 1.2rem;
-    border-bottom: 2px dotted var(--dots);
-    transform: translateY(-.35rem);
-  }
-  .preis {
-    white-space: nowrap;
-    font-family: var(--display);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-  .preis i {
-    font-family: var(--sans);
-    font-style: normal;
-    font-weight: 400;
-    font-size: .78rem;
-    color: var(--muted);
-    margin-left: .3rem;
-  }
-  .pos .x { align-self: center; margin-left: .2rem; }
-
-  .pen-form { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-
-  footer {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: 0 1.25rem 3rem;
-    font-size: .82rem;
-    color: var(--muted);
-  }
-  footer a { color: inherit; }
-
-  /* ---------- Startseite: an der Theke ---------- */
-  .hero h2 { font-size: clamp(1.4rem, 4.5vw, 1.9rem); }
-  .hero p { max-width: 42rem; }
-  .hero p + p { margin-top: .6rem; }
-
-  .deckel-reihe {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.1rem;
-    margin: 1.4rem 0 1.3rem;
-  }
-  .deckel {
-    width: 7.6rem;
-    aspect-ratio: 1;
-    max-width: 100%;
-    border-radius: 50%;
-    display: grid;
-    place-content: center;
-    text-align: center;
-    gap: .15rem;
-    padding: .5rem;
-    background: var(--paper);
-    border: 2px solid var(--gold);
-    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--line);
-  }
-  .deckel:nth-child(2) { transform: rotate(-4deg); }
-  .deckel:nth-child(3) { transform: rotate(3deg); }
-  .deckel b {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.45rem;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .deckel span {
-    font-size: .66rem;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    line-height: 1.25;
-  }
-
-  .cta { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .cta a {
-    font-family: var(--display);
-    font-size: .88rem;
-    font-weight: 500;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--on-pitch);
-    background: var(--pitch);
-    border: 1px solid transparent;
-    border-radius: 3px;
-    padding: .58rem 1.05rem;
-  }
-  .cta a:hover { background: var(--pitch-2); }
-  .cta a.stiller { color: var(--ink); background: transparent; border-color: var(--line); }
-  .cta a.stiller:hover { background: var(--chip); }
-
-  /* ---------- Die Mannschaft ---------- */
   .elf {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(7.6rem, 1fr));
-    gap: .7rem;
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: .6rem;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
   }
   .slot { position: relative; }
+
   .spieler {
-    width: 100%;
-    display: grid;
-    justify-items: center;
-    gap: .3rem;
-    font-family: var(--sans);
-    font-size: .9rem;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--ink);
-    background: var(--sunk);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: .75rem .5rem .65rem;
+    width: 100%; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: .9rem .7rem; color: inherit;
+    display: flex; flex-direction: column; align-items: center; gap: .1rem;
+    text-align: center; font-weight: 400;
   }
-  .spieler:hover { background: var(--chip); border-color: var(--gold); }
+  .spieler:hover { background: var(--bg-soft); border-color: var(--green); opacity: 1; }
+
   .bild {
-    width: 4.1rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    background: var(--pitch);
-    color: var(--on-pitch);
-    border: 2px solid var(--gold);
-    font-family: var(--display);
-    font-size: 1.15rem;
+    width: 54px; height: 54px; border-radius: 50%; overflow: hidden;
+    background: var(--bg-soft); border: 1px solid var(--line);
+    display: grid; place-items: center; margin-bottom: .45rem;
+    font-size: .95rem; font-weight: 600; color: var(--mute); letter-spacing: .02em;
   }
   .bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .slot .nr {
-    font-family: var(--display);
-    font-size: .68rem;
-    letter-spacing: .12em;
-    color: var(--gold-ink);
-  }
-  .slot .name { font-weight: 600; line-height: 1.2; text-align: center; }
-  .slot .pos { font-size: .74rem; color: var(--muted); }
-  .slot.frei .bild {
-    background: transparent;
-    border-style: dashed;
-    border-color: var(--line);
-    color: var(--muted);
-    font-size: 1rem;
-  }
-  .slot.frei .name { font-weight: 400; color: var(--muted); }
+  .slot.frei .bild { border-style: dashed; }
 
-  /* Spickzettel */
+  .spieler .nr   { font-size: .7rem; color: var(--mute); letter-spacing: .04em; }
+  .spieler .name { font-size: .95rem; font-weight: 600; }
+  .spieler .pos  { font-size: .78rem; color: var(--mute); }
+  .slot.frei .spieler .name { color: var(--mute); font-weight: 500; }
+
   .spick {
-    position: absolute;
-    z-index: 5;
-    top: calc(100% + .45rem);
-    left: 0;
-    width: max(100%, 13.5rem);
-    max-width: 16rem;
+    position: absolute; z-index: 20; top: calc(100% + .35rem); left: 0;
+    width: 15rem; max-width: 80vw;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: .85rem .95rem; box-shadow: 0 10px 30px rgba(10, 15, 25, .12);
     text-align: left;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--gold);
-    border-radius: 3px;
-    box-shadow: 0 14px 30px -16px rgba(40, 30, 10, .65);
-    padding: .75rem .85rem;
-    font-size: .85rem;
   }
-  .spick[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .spick { box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+  }
   .spick.rechts { left: auto; right: 0; }
-  .spick .kopf {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: 1rem;
-    letter-spacing: .03em;
-    margin-bottom: .45rem;
-  }
-  .spick dl { display: grid; grid-template-columns: auto 1fr; gap: .28rem .7rem; }
-  .spick dt {
-    font-family: var(--display);
-    font-size: .68rem;
-    font-weight: 500;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding-top: .1rem;
-  }
-  .spick dd { min-width: 0; }
+  .spick .kopf { font-weight: 600; margin-bottom: .4rem; }
+  .spick dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; margin: 0; font-size: .85rem; }
+  .spick dt { color: var(--mute); }
+  .spick dd { margin: 0; }
   .spick .spruch {
-    margin-top: .6rem;
-    padding-top: .55rem;
-    border-top: 2px dotted var(--dots);
-    color: var(--muted);
-    font-style: italic;
+    margin: .6rem 0 0; padding-top: .6rem; border-top: 1px solid var(--line-soft);
+    font-size: .85rem; color: var(--mute); font-style: italic;
   }
+
+  /* ---------- Kader ---------- */
+
+  .me {
+    display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+    background: var(--green-soft); border-radius: 10px; padding: .7rem .9rem;
+  }
+  .me .note { color: var(--green-ink); }
+
+  .kader { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tag {
+    display: inline-flex; align-items: center; gap: .35rem;
+    background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: .25rem .3rem .25rem .7rem; font-size: .85rem;
+  }
+  .tag.ich { border-color: var(--green); background: var(--green-soft); }
+  .tag .num { color: var(--mute); font-size: .8rem; }
+
+  /* ---------- Verein ---------- */
+
+  .facts {
+    display: grid; grid-template-columns: auto 1fr; gap: .3rem 1.1rem;
+    margin: 1rem 0 0; font-size: .9rem;
+    border-top: 1px solid var(--line-soft); padding-top: 1rem;
+  }
+  .facts dt { color: var(--mute); }
+  .facts dd { margin: 0; }
 
   /* ---------- Dritte Halbzeit ---------- */
-  #halbzeit {
-    position: relative;
-    background: var(--beer);
-    border-color: var(--beer);
-    padding-top: 2.5rem;
-  }
-  #halbzeit::before {                      /* Schaumkrone */
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 0;
-    right: 0;
-    height: 18px;
-    background-image: radial-gradient(circle at 50% 100%, var(--paper) 52%, transparent 54%);
-    background-size: 24px 18px;
-    background-repeat: repeat-x;
-  }
-  #halbzeit .sub { color: var(--beer-dim); }
-  #halbzeit h2::after { background: var(--beer-dim); }
-  .halbzeit-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; }
-  .halbzeit-text { flex: 1 1 18rem; max-width: 42rem; }
-  .halbzeit-text p + p { margin-top: .6rem; }
-  .strichliste { flex: 0 0 auto; color: var(--beer-dim); }
 
-  @media (max-width: 30rem) {
-    .brand { gap: .8rem; }
-    .wappen { width: 4.2rem; }
-    .field { flex-basis: 100%; }
+  .halbzeit-reihe { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .halbzeit-text { flex: 1 1 20rem; }
+  .halbzeit-bild { display: flex; gap: .6rem; align-items: flex-end; flex: none; }
+
+  /* ---------- Kalender ---------- */
+
+  .cal-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+  .cal-month { font-weight: 600; }
+  .cal-nav { display: flex; gap: .3rem; margin-left: auto; }
+  .cal-nav button { padding: .35rem .6rem; font-size: .8rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; }
+  .dow { text-align: center; font-size: .7rem; color: var(--mute); padding-bottom: .25rem; font-weight: 500; }
+
+  .day {
+    position: relative; aspect-ratio: 1 / 1;
+    background: var(--bg-soft); border: 1px solid transparent; border-radius: 9px;
+    color: var(--ink); font-size: .85rem; font-weight: 400;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+    padding: 0;
+  }
+  .day:hover { border-color: var(--line); opacity: 1; }
+  .day.blank { background: none; cursor: default; }
+  .day.past { color: var(--mute); opacity: .55; }
+  .day.today { border-color: var(--ink); font-weight: 600; }
+  .day .dot {
+    font-size: .65rem; font-weight: 600; min-width: 1.05rem;
+    border-radius: 999px; background: var(--line); color: var(--ink); line-height: 1.25;
+  }
+  .day.has { background: var(--blue-soft); }
+  .day.has .dot { background: var(--blue); color: var(--bg); }
+  .day.go { background: var(--green-soft); }
+  .day.go .dot { background: var(--green); color: var(--bg); }
+
+  .cal-form { margin-top: 1.25rem; border-top: 1px solid var(--line-soft); padding-top: 1.1rem; }
+  .cal-form h3 { margin-bottom: .6rem; }
+
+  /* ---------- Abstimmung ---------- */
+
+  .schwelle {
+    display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+    font-size: .875rem; color: var(--mute);
+    background: var(--bg-soft); border-radius: 10px; padding: .6rem .8rem; margin-bottom: 1rem;
+  }
+  .schwelle input { width: 4.5rem; }
+
+  .termine { display: flex; flex-direction: column; gap: .6rem; }
+  .termin { border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; }
+  .termin.go { border-color: var(--green); background: var(--green-soft); }
+
+  .termin-kopf { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+  .termin-datum { font-weight: 600; }
+  .termin-meta { font-size: .85rem; color: var(--mute); }
+
+  .marke {
+    display: inline-flex; align-items: center; gap: .35rem;
+    font-size: .75rem; font-weight: 500; border-radius: 999px;
+    padding: .2rem .6rem; background: var(--bg-soft); color: var(--mute);
+    margin-left: auto; white-space: nowrap;
+  }
+  .termin.go .marke { background: var(--green); color: var(--bg); }
+
+  .balken { height: 5px; background: var(--line-soft); border-radius: 999px; margin: .7rem 0; overflow: hidden; }
+  .balken i { display: block; height: 100%; background: var(--green); border-radius: 999px; transition: width .2s; }
+
+  .stimmen { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .stimmen button { font-size: .825rem; padding: .4rem .8rem; }
+  .stimmen button.an-ja { background: var(--green); color: var(--bg); border-color: transparent; }
+  .stimmen button.an-vielleicht {
+    background: var(--beer-soft); color: var(--beer-ink); border-color: var(--beer);
+  }
+  .stimmen button.an-nein {
+    background: var(--red-soft); color: var(--red); border-color: var(--red);
+  }
+  .zaehlung { font-size: .82rem; color: var(--mute); margin-top: .6rem; }
+  .zaehlung b { color: var(--ink); }
+
+  /* ---------- Strafkatalog ---------- */
+
+  .umrechnung {
+    display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+    font-size: .85rem; color: var(--mute);
+    background: var(--bg-soft); border-radius: 10px; padding: .55rem .8rem; margin-bottom: 1.25rem;
+  }
+
+  .katalog { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+  .katalog li {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .6rem 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .katalog li:last-child { border-bottom: none; }
+  .katalog .was { flex: 1 1 10rem; min-width: 0; font-size: .92rem; }
+  .katalog .preis { display: flex; align-items: center; gap: .6rem; flex: none; }
+  /* feste Spalte, damit Krug und Kasten untereinander stehen */
+  .katalog .zeichen { width: 36px; display: flex; justify-content: center; flex: none; }
+  .katalog .menge {
+    font-weight: 600; font-size: .92rem; white-space: nowrap;
+    text-align: right; min-width: 5.5rem;
+  }
+  .katalog .menge small { display: block; font-weight: 400; font-size: .75rem; color: var(--mute); }
+
+  .sym { display: block; flex: none; }
+  .sym-kasten { width: 34px; height: 26px; }
+  .sym-halbe  { width: 18px; height: 26px; }
+  .k-korpus { fill: var(--blue); }
+  .k-band   { fill: var(--blue-soft); }
+  .k-hals   { fill: var(--beer); }
+  .b-glas   { fill: var(--beer); }
+  .b-schaum { fill: var(--foam); }
+  .b-henkel { fill: none; stroke: var(--beer); stroke-width: 2.2; }
+
+  /* ---------- Fuß ---------- */
+
+  footer {
+    max-width: 62rem; margin: 0 auto; padding: 0 1.25rem 2.5rem;
+    font-size: .8rem; color: var(--mute);
+  }
+
+  @media (max-width: 34rem) {
+    .top-inner { padding: .6rem 1rem; }
+    main { padding: 1rem 1rem 2rem; }
+    footer { padding: 0 1rem 2rem; }
+    section { padding: 1.15rem; border-radius: 12px; }
+    .hero h2 { font-size: 1.45rem; }
+    .elf { grid-template-columns: repeat(2, 1fr); }
+    .spick { width: 13rem; }
+    nav { margin-left: 0; width: 100%; }
+    .field { flex-basis: 100% !important; }
     .form > button { width: 100%; }
-    .day { height: 2.7rem; font-size: .82rem; }
-    #verein::after { width: 11rem; height: 11rem; right: -2rem; bottom: -2rem; }
-    .deckel { width: 6.2rem; }
-    .deckel b { font-size: 1.2rem; }
-    .cta a { flex: 1 1 100%; text-align: center; }
-    .elf { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: .5rem; }
-    .bild { width: 3.4rem; }
-    .spick { width: max(100%, 11rem); max-width: 13rem; }
   }
 </style>
 </head>
+
 <body>
+
+<!-- Zeichen: ein Kasten und eine Halbe, bewusst knapp gehalten.
+     Wer ein eigenes Markenzeichen aufs Band legen will, ersetzt das
+     helle Rechteck im Kasten durch ein <image href="marke.svg"> . -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-kasten" viewBox="0 0 34 26">
+    <rect class="k-hals" x="2.5"  y="1.5" width="3" height="6.5" rx="1.4"/>
+    <rect class="k-hals" x="9"    y="1.5" width="3" height="6.5" rx="1.4"/>
+    <rect class="k-hals" x="15.5" y="1.5" width="3" height="6.5" rx="1.4"/>
+    <rect class="k-hals" x="22"   y="1.5" width="3" height="6.5" rx="1.4"/>
+    <rect class="k-hals" x="28.5" y="1.5" width="3" height="6.5" rx="1.4"/>
+    <rect class="k-korpus" x="1" y="7" width="32" height="18" rx="3.5"/>
+    <rect class="k-band" x="10.5" y="12" width="13" height="8" rx="1.6"/>
+  </symbol>
+  <symbol id="i-halbe" viewBox="0 0 20 28">
+    <path class="b-schaum" d="M3.6 4.4A2.4 2.4 0 0 1 6 2h8a2.4 2.4 0 0 1 2.4 2.4V9H3.6V4.4Z"/>
+    <path class="b-glas" d="M3.9 9h12.2l-1.2 16.3a2.5 2.5 0 0 1-2.5 2.2H7.6a2.5 2.5 0 0 1-2.5-2.2L3.9 9Z"/>
+    <path class="b-henkel" d="M16.4 12.6c2.3 0 3.6 1.5 3.6 3.6s-1.3 3.6-3.6 3.6"/>
+  </symbol>
+</svg>
 
 <header class="top">
   <div class="top-inner">
     <div class="brand">
       <img src="wappen.svg" alt="Wappen des SV Gustlmännchen" class="wappen">
       <div>
-        <div class="crest">Hobbyliga · gegr. 2026</div>
+        <div class="kicker">Hobbyliga · gegr. 2026</div>
         <h1>SV Gustlmännchen</h1>
-        <p class="claim">Trainingstermine eintragen, abstimmen, kicken — und Strafen zahlen.</p>
       </div>
     </div>
+    <span class="sync" id="sync" title="Wo die Eintragungen liegen">
+      <span class="punkt"></span><span id="sync-text">wird geprüft …</span>
+    </span>
     <nav>
       <a href="#start">Start</a>
       <a href="#mannschaft">Mannschaft</a>
       <a href="#verein">Verein</a>
-      <a href="#halbzeit">Dritte Halbzeit</a>
       <a href="#anmeldung">Anmeldung</a>
       <a href="#kalender" class="nav-intern" hidden>Kalender</a>
       <a href="#termine" class="nav-intern" hidden>Abstimmung</a>
-      <a href="#strafkatalog" class="nav-intern" hidden>Strafkatalog</a>
+      <a href="#strafkatalog" class="nav-intern" hidden>Strafen</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-  <!-- ============ Start ============ -->
   <section id="start" class="hero">
     <h2>Servus beim SV Gustlmännchen</h2>
-    <p>Hobbyliga, kein Leistungsdruck, keine starren Trainingszeiten. Wer Lust hat, meldet sich an,
-       trägt Termine ein und stimmt mit ab. Kommen an einem Tag genug Zusagen zusammen, wird gekickt —
-       und danach wird eingekehrt.</p>
+    <p>Hobbyliga, kein Leistungsdruck, keine festen Trainingszeiten. Wer Lust hat, meldet sich an,
+       trägt Termine ein und stimmt mit ab. Kommen an einem Tag genug Zusagen zusammen, wird
+       gekickt — und danach wird eingekehrt.</p>
 
-    <div class="deckel-reihe">
-      <div class="deckel"><b>2026</b><span>gegründet</span></div>
-      <div class="deckel"><b>18</b><span>Plätze im Kader</span></div>
-      <div class="deckel"><b>1,48 €</b><span>ein Gustl</span></div>
+    <div class="zahlen">
+      <div class="zahl"><b>2026</b><span>gegründet</span></div>
+      <div class="zahl"><b>18</b><span>Plätze im Kader</span></div>
+      <div class="zahl"><b>1,48 €</b><span>eine Halbe</span></div>
     </div>
 
     <div class="cta">
       <a href="#anmeldung">Anmelden</a>
-      <a href="#mannschaft" class="stiller">Mannschaft ansehen</a>
+      <a href="#mannschaft" class="still">Mannschaft ansehen</a>
     </div>
   </section>
 
-  <!-- ============ Die Mannschaft ============ -->
   <section id="mannschaft">
     <h2>Die Mannschaft</h2>
     <p class="sub">Achtzehn Plätze. Tippt auf einen Spieler — oder fahrt mit der Maus drüber —,
@@ -830,42 +526,25 @@
     <ul class="elf" id="elf"></ul>
   </section>
 
-  <!-- ============ Anmeldung / Kader ============ -->
-  <section id="anmeldung">
-    <h2>Anmeldung</h2>
-    <p class="sub">Trag dich einmal mit deinem Namen ein — danach kannst du Termine eintragen und abstimmen.</p>
-
-    <div id="me-box"></div>
-
-    <div id="kader-box" hidden>
-      <h3>Kader <span id="squad-count"></span></h3>
-      <div class="squad" id="squad"></div>
-    </div>
-  </section>
-
-  <!-- ============ Über den Verein ============ -->
   <section id="verein">
     <h2>Über den Verein</h2>
     <p class="sub">Wer wir sind und wie das hier läuft.</p>
 
-    <div class="about">
-      <p>Wir kicken, weil es Spaß macht — Hobbyliga, kein Leistungsdruck, keine starren
-         Trainingszeiten. Wer Lust hat, meldet sich an, trägt Termine ein und stimmt mit ab.</p>
-      <p>Das Training steht nicht im Voraus fest, sondern entsteht hier: Kommen an einem Tag
-         genug Zusagen zusammen, wird gekickt. Und wer sich danebenbenimmt, zahlt in Gustl
-         in die Mannschaftskasse.</p>
+    <p>Wir kicken, weil es Spaß macht. Das Training steht nicht im Voraus fest, sondern entsteht
+       hier: Jeder trägt ein, wann er Zeit hätte, alle stimmen ab, und ab genug Zusagen steht
+       der Termin.</p>
+    <p>Wer sich danebenbenimmt, zahlt in die Mannschaftskasse — gerechnet nicht in Euro, sondern
+       in Halben und Kästen.</p>
 
-      <dl class="facts">
-        <dt>Gegründet</dt>   <dd>2026</dd>
-        <dt>Liga</dt>        <dd>Hobbyliga</dd>
-        <dt>Vereinsfarben</dt><dd>Grün und Weiß</dd>
-        <dt>Training</dt>    <dd>nach Abstimmung — ab genug Zusagen steht der Termin</dd>
-        <dt>Strafkasse</dt>  <dd>gerechnet in Gustl, 1 Gustl = 1,48 €</dd>
-      </dl>
-    </div>
+    <dl class="facts">
+      <dt>Gegründet</dt>    <dd>2026</dd>
+      <dt>Liga</dt>         <dd>Hobbyliga</dd>
+      <dt>Vereinsfarben</dt><dd>Grün und Weiß</dd>
+      <dt>Training</dt>     <dd>nach Abstimmung — ab genug Zusagen steht der Termin</dd>
+      <dt>Strafkasse</dt>   <dd>1 Halbe = 1 Gustl = 1,48 € · 1 Kasten = 20 Halbe</dd>
+    </dl>
   </section>
 
-  <!-- ============ Dritte Halbzeit ============ -->
   <section id="halbzeit">
     <h2>Dritte Halbzeit</h2>
     <p class="sub">Das Wichtigste kommt nach dem Abpfiff.</p>
@@ -873,146 +552,178 @@
     <div class="halbzeit-reihe">
       <div class="halbzeit-text">
         <p>Nach dem Kicken wird eingekehrt. Pflicht ist das nicht, eingebürgert hat es sich trotzdem:
-           Wer mitspielt, trinkt meistens auch mit — ob Helles, Radler oder Spezi, interessiert
-           hier keinen.</p>
-        <p>Deshalb rechnen wir auch in <b>Gustl</b> statt in Euro. Ein Gustl sind 1,48 € — ungefähr
-           das, was nach einer Runde Strafen wieder auf dem Deckel landet. Wer wissen will, was ihn
-           ein Eigentor kostet: der Strafkatalog steht drin, sobald du angemeldet bist.</p>
+           Wer mitspielt, trinkt meistens auch mit — ob Helles, Radler oder Spezi, interessiert hier
+           keinen.</p>
+        <p>Deshalb rechnet auch der Strafkatalog in Halben und Kästen statt in Euro. Was ein Eigentor
+           kostet, steht drin, sobald du angemeldet bist.</p>
       </div>
+      <div class="halbzeit-bild" aria-hidden="true">
+        <svg class="sym" style="width:30px;height:44px"><use href="#i-halbe"></use></svg>
+        <svg class="sym" style="width:66px;height:50px"><use href="#i-kasten"></use></svg>
+      </div>
+    </div>
+  </section>
 
-      <svg class="strichliste" width="128" height="72" viewBox="0 0 128 72" aria-hidden="true" fill="none"
-           stroke="currentColor" stroke-width="4" stroke-linecap="round">
-        <path d="M12 10v36M28 10v36M44 10v36M60 10v36M8 46 64 10"/>
-        <path d="M84 10v36M100 10v36M116 10v36"/>
-        <path d="M12 62h104" stroke-width="2" stroke-dasharray="3 7"/>
-      </svg>
+  <section id="anmeldung">
+    <h2>Anmeldung</h2>
+    <p class="sub">Einmal mit Namen eintragen — danach kannst du Termine eintragen und abstimmen.</p>
+
+    <div id="me-box"></div>
+
+    <div id="kader-box" hidden>
+      <h3 style="margin:1.25rem 0 .6rem">Kader <span class="mute" id="kader-zahl"></span></h3>
+      <div class="kader" id="kader"></div>
     </div>
   </section>
 
   <div id="intern" hidden>
 
-  <!-- ============ Kalender ============ -->
-  <section id="kalender">
-    <h2>Kalender</h2>
-    <p class="sub">Tag anklicken und Training eintragen. Punkt = Termin vorhanden, grün = findet statt.</p>
+    <section id="kalender">
+      <h2>Kalender</h2>
+      <p class="sub">Tag anklicken und Training eintragen. Blau = Termin vorhanden, grün = findet statt.</p>
 
-    <div class="cal-head">
-      <div class="cal-month" id="cal-month"></div>
-      <div class="cal-nav">
-        <button class="ghost" id="cal-prev" type="button" aria-label="Vorheriger Monat">‹</button>
-        <button class="ghost" id="cal-today" type="button">Heute</button>
-        <button class="ghost" id="cal-next" type="button" aria-label="Nächster Monat">›</button>
+      <div class="cal-head">
+        <div class="cal-month" id="cal-month"></div>
+        <div class="cal-nav">
+          <button class="still" id="cal-prev" type="button" aria-label="Vorheriger Monat">‹</button>
+          <button class="still" id="cal-today" type="button">Heute</button>
+          <button class="still" id="cal-next" type="button" aria-label="Nächster Monat">›</button>
+        </div>
       </div>
-    </div>
 
-    <div class="grid" id="cal-dow"></div>
-    <div class="grid" id="cal-grid"></div>
+      <div class="grid" id="cal-dow"></div>
+      <div class="grid" id="cal-grid"></div>
 
-    <div class="cal-form">
-      <h3>Training eintragen</h3>
-      <form class="form" id="event-form">
-        <div class="field" style="flex-basis:10rem">
-          <label for="ev-date">Datum</label>
-          <input type="date" id="ev-date" required>
+      <div class="cal-form">
+        <h3>Training eintragen</h3>
+        <form class="form" id="termin-form">
+          <div class="field" style="flex-basis:10rem">
+            <label for="ev-date">Datum</label>
+            <input type="date" id="ev-date" required>
+          </div>
+          <div class="field" style="flex-basis:7rem">
+            <label for="ev-time">Uhrzeit</label>
+            <input type="time" id="ev-time" value="19:00" required>
+          </div>
+          <div class="field" style="flex-basis:12rem">
+            <label for="ev-place">Ort <span class="note">(optional)</span></label>
+            <input type="text" id="ev-place" maxlength="60" placeholder="z. B. Sportplatz">
+          </div>
+          <button type="submit">Eintragen</button>
+        </form>
+        <p class="note" id="termin-hinweis" style="margin-top:.6rem"></p>
+      </div>
+    </section>
+
+    <section id="termine">
+      <h2>Abstimmung</h2>
+      <p class="sub">Sag zu jedem Termin Bescheid. Kommen genug zusammen, findet das Training statt.</p>
+
+      <div class="schwelle">
+        <label for="schwelle">Training findet statt ab</label>
+        <input type="number" id="schwelle" min="2" max="30" step="1">
+        <span>Zusagen</span>
+      </div>
+
+      <div class="termine" id="termine-liste"></div>
+    </section>
+
+    <section id="strafkatalog">
+      <h2>Strafkatalog</h2>
+      <p class="sub">Wer sich nicht dran hält, zahlt in die Mannschaftskasse. Ohne Diskussion.</p>
+
+      <div class="umrechnung">
+        <svg class="sym sym-halbe" aria-hidden="true"><use href="#i-halbe"></use></svg>
+        <span>1 Halbe = 1,48 €</span>
+        <span aria-hidden="true">·</span>
+        <svg class="sym sym-kasten" aria-hidden="true"><use href="#i-kasten"></use></svg>
+        <span>1 Kasten = 20 Halbe = 29,60 €</span>
+      </div>
+
+      <ul class="katalog" id="katalog"></ul>
+
+      <form class="form" id="strafe-form">
+        <div class="field" style="flex-basis:14rem">
+          <label for="pen-text">Vergehen</label>
+          <input type="text" id="pen-text" maxlength="80" placeholder="z. B. Trikot vergessen" required>
         </div>
-        <div class="field" style="flex-basis:7rem">
-          <label for="ev-time">Uhrzeit</label>
-          <input type="time" id="ev-time" value="19:00" required>
+        <div class="field" style="flex-basis:5.5rem">
+          <label for="pen-menge">Anzahl</label>
+          <input type="number" id="pen-menge" min="1" max="99" step="1" value="2" required>
         </div>
-        <div class="field" style="flex-basis:12rem">
-          <label for="ev-place">Ort <span class="note">(optional)</span></label>
-          <input type="text" id="ev-place" maxlength="60" placeholder="z. B. Sportplatz">
+        <div class="field" style="flex-basis:7.5rem">
+          <label for="pen-einheit">Einheit</label>
+          <select id="pen-einheit">
+            <option value="halbe">Halbe</option>
+            <option value="kasten">Kästen</option>
+          </select>
         </div>
-        <button type="submit">Eintragen</button>
+        <button type="submit">Hinzufügen</button>
       </form>
-      <p class="note" id="event-form-note" style="margin-top:.5rem"></p>
-    </div>
-  </section>
-
-  <!-- ============ Termine & Abstimmung ============ -->
-  <section id="termine">
-    <h2>Abstimmung</h2>
-    <p class="sub">Sag zu jedem Termin Bescheid. Kommen genug zusammen, findet das Training statt.</p>
-
-    <div class="threshold">
-      <label for="threshold">Training findet statt ab</label>
-      <input type="number" id="threshold" min="2" max="30" step="1">
-      <span>Zusagen</span>
-    </div>
-
-    <div class="events" id="events"></div>
-  </section>
-
-  <!-- ============ Strafkatalog ============ -->
-  <section id="strafkatalog">
-    <h2>Strafkatalog</h2>
-    <p class="sub">Wer sich nicht dran hält, zahlt in die Mannschaftskasse. Ohne Diskussion.
-       Gerechnet wird in Gustl: <b>1 Gustl = 1,48 €</b>.</p>
-
-    <ul class="preisliste" id="penalties"></ul>
-
-    <form class="form pen-form" id="penalty-form">
-      <div class="field" style="flex-basis:14rem">
-        <label for="pen-text">Vergehen</label>
-        <input type="text" id="pen-text" maxlength="80" placeholder="z. B. Trikot vergessen" required>
-      </div>
-      <div class="field" style="flex-basis:7rem">
-        <label for="pen-amount">Betrag in Gustl</label>
-        <input type="number" id="pen-amount" min="0" max="999" step="0.5" value="2" required>
-      </div>
-      <button type="submit">Hinzufügen</button>
-    </form>
-  </section>
+    </section>
 
   </div><!-- /#intern -->
 
 </main>
 
 <footer>
-  <p>SV Gustlmännchen · Hobbyliga, gegr. 2026. Alle Eintragungen werden lokal in diesem Browser
-     gespeichert — jeder sieht also erst einmal nur seine eigenen Daten.</p>
+  <p id="fuss">SV Gustlmännchen · Hobbyliga, gegr. 2026.</p>
 </footer>
 
+<script src="konfig.js"></script>
 <script>
 (function () {
   'use strict';
 
-  var STORE = 'svg-hobbyliga-v1';
+  /* ===================================================================
+     SV Gustlmännchen — Trainingsabstimmung und Strafkatalog
 
-  var GUSTL_EUR = 1.48;          // ein Gustl in Euro
+     Die gemeinsamen Daten (Kader, Termine, Stimmen, Strafen) liegen auf dem
+     Server, der in konfig.js eingetragen ist. Steht dort nichts, läuft die
+     Seite weiter, speichert aber nur in diesem Browser — die Anzeige im Kopf
+     sagt, was gerade gilt.
 
-  // Prüfsumme des Vereinspassworts. Ein neues Passwort setzt man so:
-  // pruefsumme('neuesPasswort') in der Browserkonsole aufrufen und den
-  // Rückgabewert hier eintragen. Das Passwort hält Neugierige fern — ein
-  // echter Zugangsschutz ist es nicht, die Seite läuft beim Betrachter.
+     Wer ich bin (meId) und das Vereinspasswort bleiben immer lokal.
+     =================================================================== */
+
+  var SERVER = String(window.SVG_SERVER || '').replace(/\/+$/, '');
+
+  var SCHLUESSEL_DATEN = 'svg-daten-v2';
+  var SCHLUESSEL_ICH   = 'svg-ich-v2';
+
+  var GUSTL_EUR    = 1.48;    // eine Halbe in Euro
+  var KASTEN_HALBE = 20;      // Halbe je Kasten
+
+  // Prüfsumme des Vereinspassworts. Neues Passwort setzen: pruefsumme('neues')
+  // in der Browserkonsole aufrufen und den Rückgabewert hier eintragen.
+  // Das hält Neugierige fern — ein echter Zugangsschutz ist es nicht, die
+  // Seite läuft beim Betrachter. Die Daten schützt das Passwort auf dem Server.
   var PASSWORT = 'd2f94bf0';
 
-  var DEFAULT_PENALTIES = [
-    ['Zu spät zum Training (je angefangene 5 Min., höchstens 5 Gustl)', 1],
-    ['Unentschuldigt gefehlt', 5],
-    ['Zu spät zum Spiel', 10],
-    ['Handy klingelt in der Kabine', 2],
-    ['Trikot vergessen', 3],
-    ['Schienbeinschoner vergessen', 3],
-    ['Meckern gegen den Schiri (Gelbe Karte)', 5],
-    ['Rote Karte wegen Dummheit', 15],
-    ['Tunnel kassiert', 1],
-    ['Elfmeter verschossen', 5],
-    ['Eigentor', 3],
-    ['Geburtstag ohne Kuchen oder Kiste', 10],
-    ['Stollenschuhe in der Kabine', 2],
-    ['Duschen ohne Badelatschen', 1]
+  var STRAFEN_START = [
+    ['Zu spät zum Training (je angefangene 5 Min., höchstens 5 Halbe)', 1, 'halbe'],
+    ['Unentschuldigt gefehlt', 5, 'halbe'],
+    ['Zu spät zum Spiel', 10, 'halbe'],
+    ['Handy klingelt in der Kabine', 2, 'halbe'],
+    ['Trikot vergessen', 3, 'halbe'],
+    ['Schienbeinschoner vergessen', 3, 'halbe'],
+    ['Meckern gegen den Schiri (Gelbe Karte)', 5, 'halbe'],
+    ['Rote Karte wegen Dummheit', 1, 'kasten'],
+    ['Tunnel kassiert', 1, 'halbe'],
+    ['Elfmeter verschossen', 5, 'halbe'],
+    ['Eigentor', 3, 'halbe'],
+    ['Geburtstag ohne Kuchen oder Kiste', 1, 'kasten'],
+    ['Stollenschuhe in der Kabine', 2, 'halbe'],
+    ['Duschen ohne Badelatschen', 1, 'halbe']
   ];
 
   var DOW = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-  var MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+  var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
                 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
   /* ---------- Hilfen ---------- */
 
-  function uid() {
-    return Math.random().toString(36).slice(2, 10);
-  }
+  function uid() { return Math.random().toString(36).slice(2, 10); }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -1022,7 +733,7 @@
 
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
-  function pruefsumme(text) {          // FNV-1a, reicht als Sichtschutz
+  function pruefsumme(text) {               // FNV-1a, reicht als Sichtschutz
     var h = 0x811c9dc5;
     for (var i = 0; i < text.length; i++) {
       h ^= text.charCodeAt(i);
@@ -1030,129 +741,258 @@
     }
     return ('0000000' + h.toString(16)).slice(-8);
   }
-  window.pruefsumme = pruefsumme;      // zum Setzen eines neuen Passworts
+  window.pruefsumme = pruefsumme;
 
   function iso(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
 
-  function todayISO() {
+  function heute() {
     var t = new Date();
     return iso(t.getFullYear(), t.getMonth(), t.getDate());
   }
 
   function parseISO(s) {
-    var p = s.split('-');
+    var p = String(s).split('-');
     return new Date(+p[0], +p[1] - 1, +p[2]);
   }
 
-  function fmtDate(s) {
+  function fmtDatum(s) {
     var d = parseISO(s);
     return DOW[(d.getDay() + 6) % 7] + ', ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.';
   }
 
-  function num(n) {
-    return (Math.round(n * 100) / 100).toString().replace('.', ',');
+  function inHalben(strafe) {
+    return strafe.einheit === 'kasten' ? strafe.menge * KASTEN_HALBE : strafe.menge;
   }
 
-  function gustl(n) {
-    return num(n) + ' Gustl';
+  function euro(anzahlHalbe) {
+    return (anzahlHalbe * GUSTL_EUR).toFixed(2).replace('.', ',') + ' €';
   }
 
-  function euro(n) {
-    return (n * GUSTL_EUR).toFixed(2).replace('.', ',') + ' €';
+  function einheitName(strafe) {
+    if (strafe.einheit === 'kasten') return strafe.menge === 1 ? 'Kasten' : 'Kästen';
+    return 'Halbe';
   }
 
-  /* ---------- Speicher ---------- */
+  /* ---------- Daten ---------- */
 
-  function freshPenalties() {
-    return DEFAULT_PENALTIES.map(function (p) {
-      return { id: uid(), text: p[0], amount: p[1] };
+  function frischeStrafen() {
+    return STRAFEN_START.map(function (s) {
+      return { id: uid(), text: s[0], menge: s[1], einheit: s[2] };
     });
   }
 
-  function load() {
-    var base = { members: [], meId: null, events: [], penalties: freshPenalties(), threshold: 8 };
-    try {
-      var raw = localStorage.getItem(STORE);
-      if (!raw) return base;
-      var d = JSON.parse(raw);
+  function leer() {
+    return { members: [], events: [], penalties: frischeStrafen(), threshold: 8 };
+  }
+
+  // Fremde Daten (Server, alter Speicherstand) in eine erwartbare Form bringen.
+  function normalisieren(d) {
+    var b = leer();
+    if (!d || typeof d !== 'object') return b;
+
+    var members = Array.isArray(d.members) ? d.members.filter(function (m) {
+      return m && typeof m.id === 'string' && typeof m.name === 'string';
+    }) : b.members;
+
+    var events = Array.isArray(d.events) ? d.events.filter(function (e) {
+      return e && typeof e.id === 'string' && typeof e.date === 'string';
+    }).map(function (e) {
       return {
-        members:   Array.isArray(d.members)   ? d.members   : base.members,
-        meId:      d.meId || null,
-        events:    Array.isArray(d.events)    ? d.events    : base.events,
-        penalties: Array.isArray(d.penalties) ? d.penalties : base.penalties,
-        threshold: +d.threshold > 1 ? +d.threshold : base.threshold
+        id: e.id, date: e.date, time: String(e.time || ''), place: String(e.place || ''),
+        by: e.by || null, votes: (e.votes && typeof e.votes === 'object') ? e.votes : {}
       };
-    } catch (e) {
-      return base;
-    }
+    }) : b.events;
+
+    var penalties = Array.isArray(d.penalties) ? d.penalties.filter(function (p) {
+      return p && typeof p.id === 'string';
+    }).map(function (p) {
+      // Älterer Stand rechnete in Gustl; ein Gustl ist eine Halbe.
+      var menge   = p.menge != null ? +p.menge : +p.amount;
+      var einheit = p.einheit === 'kasten' ? 'kasten' : 'halbe';
+      if (!isFinite(menge) || menge < 0) menge = 1;
+      return { id: p.id, text: String(p.text || ''), menge: menge, einheit: einheit };
+    }) : b.penalties;
+
+    return {
+      members: members,
+      events: events,
+      penalties: penalties,
+      threshold: +d.threshold > 1 ? +d.threshold : b.threshold
+    };
   }
 
-  function save() {
+  function lesenLokal(schluessel, ersatz) {
     try {
-      localStorage.setItem(STORE, JSON.stringify(state));
-    } catch (e) {
-      /* privater Modus o. ä. — dann bleibt es bei dieser Sitzung */
-    }
+      var roh = localStorage.getItem(schluessel);
+      return roh ? JSON.parse(roh) : ersatz;
+    } catch (e) { return ersatz; }
   }
 
-  var state = load();
+  function schreibenLokal(schluessel, wert) {
+    try { localStorage.setItem(schluessel, JSON.stringify(wert)); } catch (e) { /* privater Modus */ }
+  }
+
+  var daten = normalisieren(lesenLokal(SCHLUESSEL_DATEN, null));
+  var ich   = lesenLokal(SCHLUESSEL_ICH, null) || { meId: null, pw: '' };
+
+  function merkenLokal() {
+    schreibenLokal(SCHLUESSEL_DATEN, daten);
+    schreibenLokal(SCHLUESSEL_ICH, ich);
+  }
+
+  /* ---------- Abgleich mit dem Server ----------
+     Der Server hält einen JSON-Stand mit einer Revisionsnummer. Wir schicken
+     unseren Stand samt der Revision, auf der er beruht. Hat in der Zwischenzeit
+     jemand anders geschrieben, antwortet der Server mit 409 und dem neuen
+     Stand — dann tragen wir unsere offenen Änderungen dort noch einmal auf und
+     schicken erneut. Deshalb ist jede Änderung als Funktion abgelegt, die man
+     gefahrlos zweimal anwenden kann.                                        */
+
+  var revision   = '0';
+  var offen      = [];        // Änderungen, die der Server noch nicht hat
+  var laeuft     = false;
+  var versuche   = 0;
+  var syncEl     = document.getElementById('sync');
+  var syncTextEl = document.getElementById('sync-text');
+
+  function zeigeStatus(art) {
+    syncEl.className = 'sync' + (art === 'gut' ? ' gut' : (art === 'lokal' || art === 'pruefe' ? '' : ' warn'));
+    syncTextEl.textContent =
+      art === 'gut'      ? 'gemeinsam' :
+      art === 'lokal'    ? 'nur auf diesem Gerät' :
+      art === 'passwort' ? 'Passwort abgelehnt' :
+      art === 'pruefe'   ? 'wird geprüft …' :
+                           'Server nicht erreichbar';
+    syncEl.title =
+      art === 'gut'      ? 'Alle sehen dieselben Termine und Stimmen.' :
+      art === 'lokal'    ? 'Es ist kein Server eingetragen — Eintragungen bleiben in diesem Browser.' :
+      art === 'passwort' ? 'Der Server hat das Vereinspasswort nicht angenommen.' :
+                           'Eintragungen liegen gerade nur in diesem Browser.';
+  }
+
+  function aendern(aenderung) {
+    aenderung(daten);
+    if (SERVER) offen.push(aenderung);
+    merkenLokal();
+    zeichneAlles();
+    schieben();
+  }
+
+  function holen() {
+    if (!SERVER) return;
+    fetch(SERVER, { headers: { 'accept': 'application/json' }, cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        if (laeuft || offen.length) return;             // eigene Änderungen haben Vorrang
+        var neueRev = String(d.rev == null ? '0' : d.rev);
+        if (neueRev !== revision) {
+          revision = neueRev;
+          if (d.state) {
+            daten = normalisieren(d.state);
+            merkenLokal();
+            zeichneAlles();
+          }
+        }
+        zeigeStatus('gut');
+      })
+      .catch(function () { zeigeStatus('weg'); });
+  }
+
+  function schieben() {
+    if (!SERVER || laeuft || !offen.length) return;
+    if (versuche > 6) { zeigeStatus('weg'); return; }
+    laeuft = true;
+    versuche++;
+    var geschickt = offen.length;
+
+    fetch(SERVER, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ rev: revision, pw: ich.pw, state: daten })
+    })
+      .then(function (r) {
+        return r.json().then(
+          function (d) { return { code: r.status, d: d }; },
+          function ()  { return { code: r.status, d: {} }; }
+        );
+      })
+      .then(function (a) {
+        laeuft = false;
+        if (a.code === 200) {
+          revision = String(a.d.rev);
+          offen = offen.slice(geschickt);
+          versuche = 0;
+          zeigeStatus('gut');
+          if (offen.length) schieben();
+        } else if (a.code === 409) {
+          // Jemand war schneller: fremden Stand nehmen, eigene Änderungen neu auftragen
+          revision = String(a.d.rev);
+          daten = normalisieren(a.d.state);
+          offen.forEach(function (fn) { fn(daten); });
+          merkenLokal();
+          zeichneAlles();
+          schieben();
+        } else if (a.code === 401 || a.code === 403) {
+          offen = [];
+          zeigeStatus('passwort');
+        } else {
+          zeigeStatus('weg');
+        }
+      })
+      .catch(function () { laeuft = false; zeigeStatus('weg'); });
+  }
 
   /* ---------- Zugriffe ---------- */
 
-  function me() {
-    if (!state.meId) return null;
-    for (var i = 0; i < state.members.length; i++) {
-      if (state.members[i].id === state.meId) return state.members[i];
+  function mich() {
+    if (!ich.meId) return null;
+    for (var i = 0; i < daten.members.length; i++) {
+      if (daten.members[i].id === ich.meId) return daten.members[i];
     }
     return null;
   }
 
-  function memberName(id) {
-    for (var i = 0; i < state.members.length; i++) {
-      if (state.members[i].id === id) return state.members[i].name;
+  function nameVon(id) {
+    for (var i = 0; i < daten.members.length; i++) {
+      if (daten.members[i].id === id) return daten.members[i].name;
     }
     return null;
   }
 
-  function eventsOn(date) {
-    return state.events.filter(function (ev) { return ev.date === date; });
+  function termineAm(datum) {
+    return daten.events.filter(function (ev) { return ev.date === datum; });
   }
 
-  function yesNames(ev) {
+  function zusagen(ev) {
     var out = [];
     for (var id in ev.votes) {
-      if (ev.votes[id] === 'ja') {
-        var n = memberName(id);
-        if (n) out.push(n);
-      }
+      if (ev.votes[id] === 'ja') { var n = nameVon(id); if (n) out.push(n); }
     }
     return out;
   }
 
-  function countVotes(ev, kind) {
+  function zaehle(ev, art) {
     var n = 0;
-    for (var id in ev.votes) {
-      if (ev.votes[id] === kind && memberName(id)) n++;
-    }
+    for (var id in ev.votes) { if (ev.votes[id] === art && nameVon(id)) n++; }
     return n;
   }
 
-  function isOn(ev) {
-    return countVotes(ev, 'ja') >= state.threshold;
-  }
+  function findetStatt(ev) { return zaehle(ev, 'ja') >= daten.threshold; }
 
-  function sortedEvents() {
-    return state.events.slice().sort(function (a, b) {
+  function sortiert() {
+    return daten.events.slice().sort(function (a, b) {
       return (a.date + a.time) < (b.date + b.time) ? -1 : 1;
     });
   }
 
   /* ---------- Die Mannschaft ----------
-     Achtzehn Plätze. Zum Füllen einfach den Eintrag ergänzen: name und pos
-     stehen auf dem Platz, bier/stark/seit/spruch landen im Spickzettel.
-     Ein Foto kommt als Datei nach spieler/ und wird über "bild" verlinkt —
-     fehlt die Datei, zeigt der Platz die Initialen.
-     -------------------------------------------------------------------- */
+     Achtzehn Plätze. Zum Füllen den Eintrag ergänzen: name und pos stehen auf
+     dem Platz, bier/stark/seit/spruch landen im Spickzettel. Ein Foto kommt
+     als Datei nach spieler/ und wird über "bild" verlinkt — fehlt die Datei,
+     zeigt der Platz die Initialen.                                         */
 
   var MANNSCHAFT = [
     { nr: 1, name: 'Gustl', pos: 'Tor', bild: 'spieler/gustl.jpg', bier: 'Helles',
@@ -1170,15 +1010,13 @@
     var teile = name.split(/\s+/);
     var k = '';
     for (var i = 0; i < teile.length && k.length < 2; i++) k += teile[i].charAt(0);
-    if (k.length < 2) k = name.slice(0, 2);      // Einwort-Namen: zwei Buchstaben
+    if (k.length < 2) k = name.slice(0, 2);
     return k.toUpperCase();
   }
 
-  function zeile(dt, dd) {
-    return '<dt>' + dt + '</dt><dd>' + esc(String(dd)) + '</dd>';
-  }
+  function zeile(dt, dd) { return '<dt>' + dt + '</dt><dd>' + esc(String(dd)) + '</dd>'; }
 
-  function renderMannschaft() {
+  function zeichneMannschaft() {
     elfEl.innerHTML = MANNSCHAFT.map(function (sp) {
       var frei = !sp.name;
       var id   = 'spick-' + sp.nr;
@@ -1192,8 +1030,8 @@
       var zettel;
       if (frei) {
         zettel = '<div class="kopf">Platz ' + sp.nr + ' ist frei</div>' +
-                 '<p class="note">Noch unbesetzt. Melde dich an und sag Bescheid — dann steht dein ' +
-                 'Name hier.</p>';
+                 '<p class="note">Noch unbesetzt. Melde dich an und sag Bescheid — dann steht ' +
+                 'dein Name hier.</p>';
       } else {
         var dl = '';
         if (sp.pos)   dl += zeile('Position', sp.pos);
@@ -1216,7 +1054,6 @@
         '</li>';
     }).join('');
 
-    // Fehlt das Foto, bleiben die Initialen stehen
     Array.prototype.forEach.call(elfEl.querySelectorAll('img[data-initialen]'), function (img) {
       img.addEventListener('error', function () {
         img.parentNode.textContent = img.getAttribute('data-initialen');
@@ -1224,33 +1061,32 @@
     });
   }
 
-  /* ---------- Spickzettel auf- und zuklappen ---------- */
+  /* ---------- Spickzettel ----------
+     Hovern zeigt den Zettel flüchtig, ein Klick heftet ihn fest — sonst würde
+     der Klick auf einen schon offenen Zettel ihn sofort wieder zuklappen.   */
 
-  // Hovern zeigt den Zettel flüchtig, ein Klick heftet ihn fest — sonst würde
-  // der Klick auf einen schon offenen Zettel ihn sofort wieder zuklappen.
-  var offen = null;
+  var offenerZettel = null;
 
-  function spickZu(auchFixierte) {
-    if (!offen) return;
-    if (offen.fixiert && !auchFixierte) return;
-    offen.panel.hidden = true;
-    offen.panel.classList.remove('rechts');
-    offen.btn.setAttribute('aria-expanded', 'false');
-    offen = null;
+  function zettelZu(auchFixierte) {
+    if (!offenerZettel) return;
+    if (offenerZettel.fixiert && !auchFixierte) return;
+    offenerZettel.panel.hidden = true;
+    offenerZettel.panel.classList.remove('rechts');
+    offenerZettel.btn.setAttribute('aria-expanded', 'false');
+    offenerZettel = null;
   }
 
-  function spickAuf(btn, fixiert) {
-    if (offen && offen.btn === btn) {
-      if (fixiert) offen.fixiert = true;
+  function zettelAuf(btn, fixiert) {
+    if (offenerZettel && offenerZettel.btn === btn) {
+      if (fixiert) offenerZettel.fixiert = true;
       return;
     }
-    spickZu(true);
+    zettelZu(true);
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
     if (!panel) return;
     panel.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
-    offen = { btn: btn, panel: panel, fixiert: !!fixiert };
-    // Am rechten Rand klappt der Zettel nach links auf, sonst steht er über dem Rand
+    offenerZettel = { btn: btn, panel: panel, fixiert: !!fixiert };
     if (panel.getBoundingClientRect().right > document.documentElement.clientWidth - 8) {
       panel.classList.add('rechts');
     }
@@ -1259,125 +1095,138 @@
   elfEl.addEventListener('click', function (e) {
     var btn = e.target.closest('.spieler');
     if (!btn) return;
-    if (offen && offen.btn === btn && offen.fixiert) spickZu(true);
-    else spickAuf(btn, true);
+    if (offenerZettel && offenerZettel.btn === btn && offenerZettel.fixiert) zettelZu(true);
+    else zettelAuf(btn, true);
   });
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     elfEl.addEventListener('mouseover', function (e) {
       var btn = e.target.closest('.spieler');
-      if (btn) spickAuf(btn, false);
+      if (btn) zettelAuf(btn, false);
     });
     elfEl.addEventListener('mouseout', function (e) {
       var slot = e.target.closest('.slot');
       if (!slot) return;
       if (e.relatedTarget && slot.contains(e.relatedTarget)) return;
-      spickZu();
+      zettelZu();
     });
   }
 
   document.addEventListener('click', function (e) {
-    if (!e.target.closest('.slot')) spickZu(true);
+    if (!e.target.closest('.slot')) zettelZu(true);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') spickZu(true);
+    if (e.key === 'Escape') zettelZu(true);
   });
 
-  /* ---------- Anmeldung / Kader ---------- */
+  /* ---------- Anmeldung und Kader ---------- */
 
   var meBox     = document.getElementById('me-box');
-  var squadEl   = document.getElementById('squad');
-  var squadNum  = document.getElementById('squad-count');
+  var kaderEl   = document.getElementById('kader');
+  var kaderZahl = document.getElementById('kader-zahl');
   var kaderBox  = document.getElementById('kader-box');
   var internEl  = document.getElementById('intern');
   var navIntern = document.querySelectorAll('.nav-intern');
 
   // Kader, Termine und Strafkatalog zeigen wir erst nach der Anmeldung.
-  // Das ist ein Sichtschutz, kein Zugangsschutz — die Seite liegt beim Betrachter.
-  function setVisibility() {
-    var open = !!me();
-    internEl.hidden = !open;
-    kaderBox.hidden = !open;
-    for (var i = 0; i < navIntern.length; i++) navIntern[i].hidden = !open;
+  // Das ist ein Sichtschutz, kein Zugangsschutz — die Seite läuft beim
+  // Betrachter. Die Daten selbst schützt das Passwort auf dem Server.
+  function sichtbarkeit() {
+    var auf = !!mich();
+    internEl.hidden = !auf;
+    kaderBox.hidden = !auf;
+    for (var i = 0; i < navIntern.length; i++) navIntern[i].hidden = !auf;
   }
 
-  function renderMe() {
-    var m = me();
+  function zeichneMich() {
+    var m = mich();
     if (m) {
       meBox.innerHTML =
         '<div class="me">' +
           '<strong>Servus, ' + esc(m.name) + '!</strong>' +
           '<span class="note">Du bist angemeldet und kannst abstimmen.</span>' +
-          '<button class="ghost" type="button" id="logout" style="margin-left:auto">Abmelden</button>' +
+          '<button class="still" type="button" id="abmelden" style="margin-left:auto">Abmelden</button>' +
         '</div>';
-      document.getElementById('logout').addEventListener('click', function () {
-        state.meId = null;
-        save();
-        renderAll();
+      document.getElementById('abmelden').addEventListener('click', function () {
+        ich.meId = null;
+        ich.pw = '';
+        merkenLokal();
+        zeichneAlles();
       });
-    } else {
-      meBox.innerHTML =
-        '<p class="note" style="margin-bottom:.75rem">Kader, Trainingstermine, Abstimmung und ' +
-          'Strafkatalog sind nur für angemeldete Spieler sichtbar. Das Vereinspasswort gibt es ' +
-          'beim Training.</p>' +
-        '<p class="fehler" id="login-fehler" hidden></p>' +
-        '<form class="form" id="login-form">' +
-          '<div class="field" style="flex-basis:11rem">' +
-            '<label for="login-name">Dein Name</label>' +
-            '<input type="text" id="login-name" maxlength="30" placeholder="Vorname" required>' +
-          '</div>' +
-          '<div class="field" style="flex-basis:7rem">' +
-            '<label for="login-num">Rückennummer</label>' +
-            '<input type="number" id="login-num" min="1" max="99" placeholder="optional">' +
-          '</div>' +
-          '<div class="field" style="flex-basis:10rem">' +
-            '<label for="login-pw">Vereinspasswort</label>' +
-            '<input type="password" id="login-pw" autocomplete="current-password" required>' +
-          '</div>' +
-          '<button type="submit">Anmelden</button>' +
-        '</form>';
-      document.getElementById('login-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var name   = document.getElementById('login-name').value.trim();
-        var num    = document.getElementById('login-num').value.trim();
-        var pw     = document.getElementById('login-pw').value;
-        var fehler = document.getElementById('login-fehler');
-        if (!name) return;
-
-        if (pruefsumme(pw) !== PASSWORT) {
-          fehler.textContent = 'Das Passwort stimmt nicht. Frag im Verein nach.';
-          fehler.hidden = false;
-          document.getElementById('login-pw').value = '';
-          document.getElementById('login-pw').focus();
-          return;
-        }
-
-        var existing = null;
-        for (var i = 0; i < state.members.length; i++) {
-          if (state.members[i].name.toLowerCase() === name.toLowerCase()) existing = state.members[i];
-        }
-        if (existing) {
-          if (num) existing.number = num;
-          state.meId = existing.id;
-        } else {
-          var m2 = { id: uid(), name: name, number: num };
-          state.members.push(m2);
-          state.meId = m2.id;
-        }
-        save();
-        renderAll();
-      });
-    }
-  }
-
-  function renderSquad() {
-    squadNum.textContent = state.members.length ? '(' + state.members.length + ')' : '';
-    if (!state.members.length) {
-      squadEl.innerHTML = '<p class="empty" style="width:100%">Noch keiner angemeldet. Mach den Anfang.</p>';
       return;
     }
-    squadEl.innerHTML = state.members.map(function (m) {
-      return '<span class="player' + (m.id === state.meId ? ' is-me' : '') + '">' +
+
+    meBox.innerHTML =
+      '<p class="note" style="margin-bottom:.9rem">Kader, Trainingstermine, Abstimmung und ' +
+        'Strafkatalog sind nur für angemeldete Spieler. Das Vereinspasswort gibt es beim Training.</p>' +
+      '<p class="fehler" id="login-fehler" hidden></p>' +
+      '<form class="form" id="login-form">' +
+        '<div class="field" style="flex-basis:11rem">' +
+          '<label for="login-name">Dein Name</label>' +
+          '<input type="text" id="login-name" maxlength="30" placeholder="Vorname" required>' +
+        '</div>' +
+        '<div class="field" style="flex-basis:7rem">' +
+          '<label for="login-num">Rückennummer</label>' +
+          '<input type="number" id="login-num" min="1" max="99" placeholder="optional">' +
+        '</div>' +
+        '<div class="field" style="flex-basis:10rem">' +
+          '<label for="login-pw">Vereinspasswort</label>' +
+          '<input type="password" id="login-pw" autocomplete="current-password" required>' +
+        '</div>' +
+        '<button type="submit">Anmelden</button>' +
+      '</form>';
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name   = document.getElementById('login-name').value.trim();
+      var nummer = document.getElementById('login-num').value.trim();
+      var pw     = document.getElementById('login-pw').value;
+      var fehler = document.getElementById('login-fehler');
+      if (!name) return;
+
+      if (pruefsumme(pw) !== PASSWORT) {
+        fehler.textContent = 'Das Passwort stimmt nicht. Frag im Verein nach.';
+        fehler.hidden = false;
+        document.getElementById('login-pw').value = '';
+        document.getElementById('login-pw').focus();
+        return;
+      }
+
+      var vorhanden = null;
+      for (var i = 0; i < daten.members.length; i++) {
+        if (daten.members[i].name.toLowerCase() === name.toLowerCase()) vorhanden = daten.members[i];
+      }
+
+      ich.pw = pw;
+      if (vorhanden) {
+        ich.meId = vorhanden.id;
+        if (nummer) {
+          var vid = vorhanden.id;
+          aendern(function (s) {
+            s.members.forEach(function (m2) { if (m2.id === vid) m2.number = nummer; });
+          });
+        } else {
+          merkenLokal();
+          zeichneAlles();
+        }
+      } else {
+        var neu = { id: uid(), name: name, number: nummer };
+        ich.meId = neu.id;
+        aendern(function (s) {
+          if (!s.members.some(function (m2) { return m2.id === neu.id; })) s.members.push(neu);
+        });
+      }
+    });
+  }
+
+  function zeichneKader() {
+    kaderZahl.textContent = daten.members.length ? '(' + daten.members.length + ')' : '';
+    if (!daten.members.length) {
+      kaderEl.innerHTML = '<p class="empty">Noch keiner angemeldet. Mach den Anfang.</p>';
+      return;
+    }
+    kaderEl.innerHTML = daten.members.map(function (m) {
+      return '<span class="tag' + (m.id === ich.meId ? ' ich' : '') + '">' +
                esc(m.name) +
                (m.number ? '<span class="num">#' + esc(m.number) + '</span>' : '') +
                '<button class="x" type="button" data-del-member="' + m.id + '" ' +
@@ -1386,15 +1235,15 @@
     }).join('');
   }
 
-  squadEl.addEventListener('click', function (e) {
+  kaderEl.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-del-member]');
     if (!btn) return;
     var id = btn.getAttribute('data-del-member');
-    if (!confirm(memberName(id) + ' aus dem Kader entfernen?')) return;
-    state.members = state.members.filter(function (m) { return m.id !== id; });
-    if (state.meId === id) state.meId = null;
-    save();
-    renderAll();
+    if (!confirm(nameVon(id) + ' aus dem Kader entfernen?')) return;
+    if (ich.meId === id) { ich.meId = null; merkenLokal(); }
+    aendern(function (s) {
+      s.members = s.members.filter(function (m) { return m.id !== id; });
+    });
   });
 
   /* ---------- Kalender ---------- */
@@ -1402,274 +1251,307 @@
   var calMonthEl = document.getElementById('cal-month');
   var calGrid    = document.getElementById('cal-grid');
   var dateInput  = document.getElementById('ev-date');
-  var formNote   = document.getElementById('event-form-note');
+  var terminHint = document.getElementById('termin-hinweis');
 
-  var view = new Date();
-  view = { y: view.getFullYear(), m: view.getMonth() };
+  var blick = new Date();
+  blick = { y: blick.getFullYear(), m: blick.getMonth() };
 
   document.getElementById('cal-dow').innerHTML =
     DOW.map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('');
 
-  function renderCalendar() {
-    calMonthEl.textContent = MONTHS[view.m] + ' ' + view.y;
+  function zeichneKalender() {
+    calMonthEl.textContent = MONATE[blick.m] + ' ' + blick.y;
 
-    var offset = (new Date(view.y, view.m, 1).getDay() + 6) % 7;
-    var days   = new Date(view.y, view.m + 1, 0).getDate();
-    var today  = todayISO();
-    var cells  = [];
+    var versatz = (new Date(blick.y, blick.m, 1).getDay() + 6) % 7;
+    var tage    = new Date(blick.y, blick.m + 1, 0).getDate();
+    var heut    = heute();
+    var zellen  = [];
 
-    for (var i = 0; i < offset; i++) cells.push('<div class="day blank"></div>');
+    for (var i = 0; i < versatz; i++) zellen.push('<div class="day blank"></div>');
 
-    for (var d = 1; d <= days; d++) {
-      var date = iso(view.y, view.m, d);
-      var evs  = eventsOn(date);
-      var best = 0;
-      var on   = false;
+    for (var d = 1; d <= tage; d++) {
+      var datum = iso(blick.y, blick.m, d);
+      var evs   = termineAm(datum);
+      var beste = 0;
+      var an    = false;
       evs.forEach(function (ev) {
-        best = Math.max(best, countVotes(ev, 'ja'));
-        if (isOn(ev)) on = true;
+        beste = Math.max(beste, zaehle(ev, 'ja'));
+        if (findetStatt(ev)) an = true;
       });
 
       var cls = 'day';
-      if (date === today) cls += ' today';
-      if (date < today) cls += ' past';
-      if (evs.length) cls += on ? ' has go' : ' has';
+      if (datum === heut) cls += ' today';
+      if (datum < heut) cls += ' past';
+      if (evs.length) cls += an ? ' has go' : ' has';
 
-      cells.push(
-        '<button type="button" class="' + cls + '" data-date="' + date + '" ' +
-          'aria-label="' + fmtDate(date) + (evs.length ? ', ' + evs.length + ' Termin(e)' : '') + '">' +
+      zellen.push(
+        '<button type="button" class="' + cls + '" data-date="' + datum + '" ' +
+          'aria-label="' + fmtDatum(datum) + (evs.length ? ', ' + evs.length + ' Termin(e)' : '') + '">' +
           '<span>' + d + '</span>' +
-          (evs.length ? '<span class="dot">' + best + '</span>' : '') +
+          (evs.length ? '<span class="dot">' + beste + '</span>' : '') +
         '</button>'
       );
     }
 
-    while (cells.length % 7 !== 0) cells.push('<div class="day blank"></div>');
-    calGrid.innerHTML = cells.join('');
+    while (zellen.length % 7 !== 0) zellen.push('<div class="day blank"></div>');
+    calGrid.innerHTML = zellen.join('');
   }
 
   calGrid.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-date]');
     if (!btn) return;
-    var date = btn.getAttribute('data-date');
-    if (eventsOn(date).length) {
+    var datum = btn.getAttribute('data-date');
+    if (termineAm(datum).length) {
       document.getElementById('termine').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
-    if (date < todayISO()) return;          // Vergangenes lässt sich nicht mehr planen
-    dateInput.value = date;
+    if (datum < heute()) return;              // Vergangenes lässt sich nicht planen
+    dateInput.value = datum;
     document.getElementById('ev-time').focus();
   });
 
   document.getElementById('cal-prev').addEventListener('click', function () {
-    view.m--;
-    if (view.m < 0) { view.m = 11; view.y--; }
-    renderCalendar();
+    blick.m--;
+    if (blick.m < 0) { blick.m = 11; blick.y--; }
+    zeichneKalender();
   });
 
   document.getElementById('cal-next').addEventListener('click', function () {
-    view.m++;
-    if (view.m > 11) { view.m = 0; view.y++; }
-    renderCalendar();
+    blick.m++;
+    if (blick.m > 11) { blick.m = 0; blick.y++; }
+    zeichneKalender();
   });
 
   document.getElementById('cal-today').addEventListener('click', function () {
     var t = new Date();
-    view = { y: t.getFullYear(), m: t.getMonth() };
-    renderCalendar();
+    blick = { y: t.getFullYear(), m: t.getMonth() };
+    zeichneKalender();
   });
 
-  document.getElementById('event-form').addEventListener('submit', function (e) {
+  document.getElementById('termin-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!me()) {
-      formNote.textContent = 'Erst anmelden, dann Termine eintragen.';
+    if (!mich()) {
+      terminHint.textContent = 'Erst anmelden, dann Termine eintragen.';
       document.getElementById('anmeldung').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
-    var date  = dateInput.value;
-    var time  = document.getElementById('ev-time').value;
-    var place = document.getElementById('ev-place').value.trim();
-    if (!date || !time) return;
+    var datum = dateInput.value;
+    var zeit  = document.getElementById('ev-time').value;
+    var ort   = document.getElementById('ev-place').value.trim();
+    if (!datum || !zeit) return;
 
-    var ev = { id: uid(), date: date, time: time, place: place, by: state.meId, votes: {} };
-    ev.votes[state.meId] = 'ja';          // wer einträgt, ist dabei
-    state.events.push(ev);
-    save();
+    var neuId = uid();
+    var wer   = ich.meId;
+    aendern(function (s) {
+      if (s.events.some(function (x) { return x.id === neuId; })) return;
+      var ev = { id: neuId, date: datum, time: zeit, place: ort, by: wer, votes: {} };
+      ev.votes[wer] = 'ja';                   // wer einträgt, ist dabei
+      s.events.push(ev);
+    });
 
-    view = { y: parseISO(date).getFullYear(), m: parseISO(date).getMonth() };
-    formNote.textContent = fmtDate(date) + ' um ' + time + ' Uhr eingetragen — du stehst schon auf „dabei".';
-    renderAll();
+    blick = { y: parseISO(datum).getFullYear(), m: parseISO(datum).getMonth() };
+    terminHint.textContent = fmtDatum(datum) + ' um ' + zeit +
+      ' Uhr eingetragen — du stehst schon auf „dabei".';
+    zeichneKalender();
   });
 
-  /* ---------- Termine & Abstimmung ---------- */
+  /* ---------- Abstimmung ---------- */
 
-  var eventsEl    = document.getElementById('events');
-  var thresholdEl = document.getElementById('threshold');
+  var termineEl  = document.getElementById('termine-liste');
+  var schwelleEl = document.getElementById('schwelle');
 
-  // Nur neu zeichnen, wenn sich der Wert wirklich geaendert hat: sonst raeumt das
-  // 'change' beim Fokuswechsel die Liste ab, waehrend jemand gerade draufklickt.
-  function applyThreshold(normalize) {
-    var v = parseInt(thresholdEl.value, 10);
-    var changed = false;
-    if (v >= 2 && v <= 30 && v !== state.threshold) {
-      state.threshold = v;
-      save();
-      changed = true;
-    }
-    if (normalize && thresholdEl.value !== String(state.threshold)) {
-      thresholdEl.value = state.threshold;
-    }
-    if (changed) {
-      renderCalendar();
-      renderEvents();
+  // Nur neu zeichnen, wenn sich der Wert wirklich geändert hat: sonst räumt das
+  // 'change' beim Fokuswechsel die Liste ab, während jemand gerade draufklickt.
+  function schwelleUebernehmen(glaetten) {
+    var v = parseInt(schwelleEl.value, 10);
+    if (v >= 2 && v <= 30 && v !== daten.threshold) {
+      aendern(function (s) { s.threshold = v; });
+    } else if (glaetten && schwelleEl.value !== String(daten.threshold)) {
+      schwelleEl.value = daten.threshold;
     }
   }
 
-  thresholdEl.addEventListener('input',  function () { applyThreshold(false); });
-  thresholdEl.addEventListener('change', function () { applyThreshold(true); });
+  schwelleEl.addEventListener('input',  function () { schwelleUebernehmen(false); });
+  schwelleEl.addEventListener('change', function () { schwelleUebernehmen(true); });
 
-  function renderEvents() {
-    if (document.activeElement !== thresholdEl) thresholdEl.value = state.threshold;
+  function zeichneTermine() {
+    if (document.activeElement !== schwelleEl) schwelleEl.value = daten.threshold;
 
-    var today    = todayISO();
-    var upcoming = sortedEvents().filter(function (ev) { return ev.date >= today; });
+    var heut    = heute();
+    var kommend = sortiert().filter(function (ev) { return ev.date >= heut; });
 
-    if (!upcoming.length) {
-      eventsEl.innerHTML = '<p class="empty">Kein Termin in Sicht. Trag oben im Kalender einen ein.</p>';
+    if (!kommend.length) {
+      termineEl.innerHTML = '<p class="empty">Kein Termin in Sicht. Trag oben im Kalender einen ein.</p>';
       return;
     }
 
-    var signedIn = !!me();
+    var angemeldet = !!mich();
 
-    eventsEl.innerHTML = upcoming.map(function (ev) {
-      var ja   = countVotes(ev, 'ja');
-      var viel = countVotes(ev, 'vielleicht');
-      var nein = countVotes(ev, 'nein');
-      var on   = ja >= state.threshold;
-      var pct  = Math.min(100, Math.round(ja / state.threshold * 100));
-      var mine = me() ? ev.votes[state.meId] : null;
-      var by   = memberName(ev.by);
-      var names = yesNames(ev);
+    termineEl.innerHTML = kommend.map(function (ev) {
+      var ja    = zaehle(ev, 'ja');
+      var viel  = zaehle(ev, 'vielleicht');
+      var nein  = zaehle(ev, 'nein');
+      var an    = ja >= daten.threshold;
+      var pct   = Math.min(100, Math.round(ja / daten.threshold * 100));
+      var meine = angemeldet ? ev.votes[ich.meId] : null;
+      var von   = nameVon(ev.by);
+      var namen = zusagen(ev);
 
-      function voteBtn(kind, label) {
-        return '<button type="button" class="ghost' + (mine === kind ? ' vote-on' : '') + '" ' +
-               'data-v="' + kind + '" data-vote="' + ev.id + '"' +
-               (signedIn ? '' : ' disabled') + '>' + label + '</button>';
+      function knopf(art, text) {
+        return '<button type="button" class="still' + (meine === art ? ' an-' + art : '') + '" ' +
+               'data-v="' + art + '" data-vote="' + ev.id + '"' +
+               (angemeldet ? '' : ' disabled') + '>' + text + '</button>';
       }
 
-      return '<article class="event' + (on ? ' go' : '') + '">' +
-        '<div class="event-head">' +
-          '<span class="event-date">' + fmtDate(ev.date) + '</span>' +
-          '<span class="event-meta">' + esc(ev.time) + ' Uhr' +
+      return '<article class="termin' + (an ? ' go' : '') + '">' +
+        '<div class="termin-kopf">' +
+          '<span class="termin-datum">' + fmtDatum(ev.date) + '</span>' +
+          '<span class="termin-meta">' + esc(ev.time) + ' Uhr' +
             (ev.place ? ' · ' + esc(ev.place) : '') + '</span>' +
-          '<span class="badge' + (on ? ' go' : '') + '" style="margin-left:auto">' +
-            (on ? 'Training findet statt' : 'Noch ' + (state.threshold - ja) + ' Zusage' +
-                  (state.threshold - ja === 1 ? '' : 'n')) +
+          '<span class="marke">' +
+            (an ? 'Training findet statt'
+                : 'noch ' + (daten.threshold - ja) + ' Zusage' +
+                  (daten.threshold - ja === 1 ? '' : 'n')) +
           '</span>' +
           '<button class="x" type="button" data-del-event="' + ev.id + '" aria-label="Termin löschen">×</button>' +
         '</div>' +
-        (by ? '<div class="event-meta">eingetragen von ' + esc(by) + '</div>' : '') +
-        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="votes">' +
-          voteBtn('ja', 'Bin dabei') +
-          voteBtn('vielleicht', 'Vielleicht') +
-          voteBtn('nein', 'Kann nicht') +
+        (von ? '<div class="termin-meta">eingetragen von ' + esc(von) + '</div>' : '') +
+        '<div class="balken"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="stimmen">' +
+          knopf('ja', 'Bin dabei') +
+          knopf('vielleicht', 'Vielleicht') +
+          knopf('nein', 'Kann nicht') +
         '</div>' +
-        '<div class="tally"><b>' + ja + '</b> dabei · ' + viel + ' vielleicht · ' + nein + ' abgesagt' +
-          (names.length ? ' — ' + esc(names.join(', ')) : '') +
-          (signedIn ? '' : ' · <em>zum Abstimmen erst anmelden</em>') +
+        '<div class="zaehlung"><b>' + ja + '</b> dabei · ' + viel + ' vielleicht · ' + nein + ' abgesagt' +
+          (namen.length ? ' — ' + esc(namen.join(', ')) : '') +
+          (angemeldet ? '' : ' · zum Abstimmen erst anmelden') +
         '</div>' +
       '</article>';
     }).join('');
   }
 
-  eventsEl.addEventListener('click', function (e) {
-    var vote = e.target.closest('[data-vote]');
-    if (vote) {
-      if (!me()) return;
-      var ev = null;
-      var id = vote.getAttribute('data-vote');
-      for (var i = 0; i < state.events.length; i++) {
-        if (state.events[i].id === id) ev = state.events[i];
-      }
-      if (!ev) return;
-      var kind = vote.getAttribute('data-v');
-      if (ev.votes[state.meId] === kind) delete ev.votes[state.meId];   // nochmal klicken = zurücknehmen
-      else ev.votes[state.meId] = kind;
-      save();
-      renderAll();
+  termineEl.addEventListener('click', function (e) {
+    var stimme = e.target.closest('[data-vote]');
+    if (stimme) {
+      if (!mich()) return;
+      var evId = stimme.getAttribute('data-vote');
+      var art  = stimme.getAttribute('data-v');
+      var wer  = ich.meId;
+
+      var jetzt = null;
+      daten.events.forEach(function (x) { if (x.id === evId) jetzt = x.votes[wer] || null; });
+      var ziel = (jetzt === art) ? null : art;    // nochmal klicken = zurücknehmen
+
+      aendern(function (s) {
+        s.events.forEach(function (x) {
+          if (x.id !== evId) return;
+          if (ziel === null) delete x.votes[wer];
+          else x.votes[wer] = ziel;
+        });
+      });
       return;
     }
 
-    var del = e.target.closest('[data-del-event]');
-    if (del) {
+    var weg = e.target.closest('[data-del-event]');
+    if (weg) {
       if (!confirm('Termin wirklich löschen?')) return;
-      var delId = del.getAttribute('data-del-event');
-      state.events = state.events.filter(function (x) { return x.id !== delId; });
-      save();
-      renderAll();
+      var id = weg.getAttribute('data-del-event');
+      aendern(function (s) {
+        s.events = s.events.filter(function (x) { return x.id !== id; });
+      });
     }
   });
 
   /* ---------- Strafkatalog ---------- */
 
-  var penaltiesEl = document.getElementById('penalties');
+  var katalogEl = document.getElementById('katalog');
 
-  function renderPenalties() {
-    if (!state.penalties.length) {
-      penaltiesEl.innerHTML = '<li><p class="empty">Keine Strafen — verdächtig.</p></li>';
+  function zeichneKatalog() {
+    if (!daten.penalties.length) {
+      katalogEl.innerHTML = '<li><p class="empty">Keine Strafen — verdächtig.</p></li>';
       return;
     }
-    penaltiesEl.innerHTML = state.penalties.map(function (p) {
-      return '<li class="pos">' +
+    katalogEl.innerHTML = daten.penalties.map(function (p) {
+      var kasten = p.einheit === 'kasten';
+      var sym = '<span class="zeichen"><svg class="sym ' + (kasten ? 'sym-kasten' : 'sym-halbe') +
+                  '" aria-hidden="true"><use href="#i-' + (kasten ? 'kasten' : 'halbe') +
+                  '"></use></svg></span>';
+      return '<li>' +
         '<span class="was">' + esc(p.text) + '</span>' +
-        '<span class="fueller" aria-hidden="true"></span>' +
-        '<span class="preis">' + gustl(+p.amount) + ' <i>' + euro(+p.amount) + '</i></span>' +
-        '<button class="x" type="button" data-del-pen="' + p.id + '" ' +
-          'aria-label="Strafe entfernen">×</button>' +
+        '<span class="preis">' + sym +
+          '<span class="menge">' + p.menge + ' ' + einheitName(p) +
+            '<small>' + euro(inHalben(p)) + '</small>' +
+          '</span>' +
+        '</span>' +
+        '<button class="x" type="button" data-del-pen="' + p.id + '" aria-label="Strafe entfernen">×</button>' +
       '</li>';
     }).join('');
   }
 
-  penaltiesEl.addEventListener('click', function (e) {
+  katalogEl.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-del-pen]');
     if (!btn) return;
     var id = btn.getAttribute('data-del-pen');
-    state.penalties = state.penalties.filter(function (p) { return p.id !== id; });
-    save();
-    renderPenalties();
+    aendern(function (s) {
+      s.penalties = s.penalties.filter(function (p) { return p.id !== id; });
+    });
   });
 
-  document.getElementById('penalty-form').addEventListener('submit', function (e) {
+  document.getElementById('strafe-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var text   = document.getElementById('pen-text');
-    var amount = document.getElementById('pen-amount');
-    var t = text.value.trim();
-    var a = parseFloat(amount.value);
-    if (!t || isNaN(a) || a < 0) return;
-    state.penalties.push({ id: uid(), text: t, amount: a });
-    save();
-    renderPenalties();
-    text.value = '';
-    amount.value = '2';
-    text.focus();
+    var textEl    = document.getElementById('pen-text');
+    var mengeEl   = document.getElementById('pen-menge');
+    var einheitEl = document.getElementById('pen-einheit');
+    var t = textEl.value.trim();
+    var m = parseInt(mengeEl.value, 10);
+    if (!t || !isFinite(m) || m < 1) return;
+
+    var neu = {
+      id: uid(), text: t, menge: m,
+      einheit: einheitEl.value === 'kasten' ? 'kasten' : 'halbe'
+    };
+    aendern(function (s) {
+      if (!s.penalties.some(function (p) { return p.id === neu.id; })) s.penalties.push(neu);
+    });
+
+    textEl.value = '';
+    mengeEl.value = '2';
+    textEl.focus();
   });
 
   /* ---------- Start ---------- */
 
-  function renderAll() {
-    renderMe();
-    setVisibility();
-    renderSquad();
-    renderCalendar();
-    renderEvents();
-    renderPenalties();
+  function zeichneAlles() {
+    zeichneMich();
+    sichtbarkeit();
+    zeichneKader();
+    zeichneKalender();
+    zeichneTermine();
+    zeichneKatalog();
   }
 
-  dateInput.min = todayISO();
-  dateInput.value = todayISO();
-  renderMannschaft();
-  renderAll();
+  dateInput.min = heute();
+  dateInput.value = heute();
+  zeichneMannschaft();
+  zeichneAlles();
+
+  document.getElementById('fuss').textContent = SERVER
+    ? 'SV Gustlmännchen · Hobbyliga, gegr. 2026. Kader, Termine und Stimmen liegen gemeinsam ' +
+      'auf dem Vereinsserver — alle sehen denselben Stand.'
+    : 'SV Gustlmännchen · Hobbyliga, gegr. 2026. Es ist kein Server eingetragen: Eintragungen ' +
+      'bleiben in diesem Browser, jeder sieht nur seine eigenen.';
+
+  if (SERVER) {
+    zeigeStatus('pruefe');
+    holen();
+    setInterval(holen, 7000);
+    window.addEventListener('focus', holen);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) holen();
+    });
+  } else {
+    zeigeStatus('lokal');
+  }
 })();
 </script>
 
