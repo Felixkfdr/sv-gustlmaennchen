@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
 <title>SV Gustlmännchen</title>
+<meta name="claude:search" content="Vereinsseite einer Hobbyliga-Fußballmannschaft. Man meldet sich mit Namen und Vereinspasswort an, trägt im Kalender Trainingstermine ein und stimmt ab; kommen genug Zusagen zusammen, findet das Training statt. Dazu ein Strafkatalog, der in Halben und Kästen Bier rechnet, und eine Startseite mit 18 Spielerplätzen samt Spickzettel. Minimalistisch gehalten, wenige Farben, hell und dunkel.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,6 +240,10 @@
     padding: 0 .3rem; font-size: 1.1rem; line-height: 1; border-radius: 6px;
   }
   button.x:hover { color: var(--red); opacity: 1; }
+  button.x.fragt {
+    color: var(--red); font-size: .75rem; font-weight: 600;
+    padding: .1rem .45rem; background: var(--red-soft); line-height: 1.6;
+  }
 
   /* ---------- Mannschaft ---------- */
 
@@ -1016,6 +1021,23 @@
 
   function zeile(dt, dd) { return '<dt>' + dt + '</dt><dd>' + esc(String(dd)) + '</dd>'; }
 
+  // Rückfrage vor dem Löschen, direkt am Knopf statt im Browserdialog:
+  // der zweite Klick löscht, nach vier Sekunden gilt wieder der erste.
+  // (Dialoge sind in manchen Rahmen gesperrt, ein eigener Knopf nicht.)
+  function mitRueckfrage(btn, frage, aktion) {
+    if (btn.getAttribute('data-sicher') === '1') { aktion(); return; }
+    var alt = btn.textContent;
+    btn.setAttribute('data-sicher', '1');
+    btn.textContent = frage;
+    btn.classList.add('fragt');
+    setTimeout(function () {
+      if (!btn.isConnected) return;
+      btn.removeAttribute('data-sicher');
+      btn.textContent = alt;
+      btn.classList.remove('fragt');
+    }, 4000);
+  }
+
   function zeichneMannschaft() {
     elfEl.innerHTML = MANNSCHAFT.map(function (sp) {
       var frei = !sp.name;
@@ -1239,10 +1261,11 @@
     var btn = e.target.closest('[data-del-member]');
     if (!btn) return;
     var id = btn.getAttribute('data-del-member');
-    if (!confirm(nameVon(id) + ' aus dem Kader entfernen?')) return;
-    if (ich.meId === id) { ich.meId = null; merkenLokal(); }
-    aendern(function (s) {
-      s.members = s.members.filter(function (m) { return m.id !== id; });
+    mitRueckfrage(btn, 'raus?', function () {
+      if (ich.meId === id) { ich.meId = null; merkenLokal(); }
+      aendern(function (s) {
+        s.members = s.members.filter(function (m) { return m.id !== id; });
+      });
     });
   });
 
@@ -1454,10 +1477,11 @@
 
     var weg = e.target.closest('[data-del-event]');
     if (weg) {
-      if (!confirm('Termin wirklich löschen?')) return;
       var id = weg.getAttribute('data-del-event');
-      aendern(function (s) {
-        s.events = s.events.filter(function (x) { return x.id !== id; });
+      mitRueckfrage(weg, 'löschen?', function () {
+        aendern(function (s) {
+          s.events = s.events.filter(function (x) { return x.id !== id; });
+        });
       });
     }
   });
@@ -1492,8 +1516,10 @@
     var btn = e.target.closest('[data-del-pen]');
     if (!btn) return;
     var id = btn.getAttribute('data-del-pen');
-    aendern(function (s) {
-      s.penalties = s.penalties.filter(function (p) { return p.id !== id; });
+    mitRueckfrage(btn, 'löschen?', function () {
+      aendern(function (s) {
+        s.penalties = s.penalties.filter(function (p) { return p.id !== id; });
+      });
     });
   });
 
